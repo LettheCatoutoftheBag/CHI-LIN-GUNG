@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 後台不需要被搜尋引擎收錄 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>登入｜齊麟宮後台</title>
+  <link rel="icon" href="../assets/img/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="login">
+
+  <main class="login__card">
+    <div class="login__brand">
+      <img src="../assets/img/seal.svg" alt="">
+      <div>
+        <h1 class="login__title">齊麟宮</h1>
+        <p class="login__subtitle">官方網站後台</p>
+      </div>
+    </div>
+
+    <form id="login-form" novalidate>
+      <p class="notice notice--error login__message" id="form-message" role="alert" hidden></p>
+
+      <label class="field">
+        <span class="field__label">電子郵件</span>
+        <input class="input" type="email" id="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span class="field__label">密碼</span>
+        <input class="input" type="password" id="password" autocomplete="current-password">
+      </label>
+
+      <button class="btn btn--primary" type="submit">登入</button>
+    </form>
+
+    <p class="login__help">忘記密碼或需要帳號，請聯絡管理員。</p>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="js/client.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

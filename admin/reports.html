@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 後台不需要被搜尋引擎收錄 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>善款收支｜齊麟宮後台</title>
+  <link rel="icon" href="../assets/img/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="reports">
+
+  <!-- 頁首導覽：由 js/session.js 產生 -->
+  <div id="admin-header"></div>
+
+  <!-- 載入中、沒有權限等整頁訊息 -->
+  <div id="admin-state" class="page-state"><p>載入中…</p></div>
+
+  <main id="admin-main" class="page" hidden>
+    <div class="page__head">
+      <h1 class="page__title">善款收支</h1>
+      <button class="btn btn--primary" type="button" id="add-button">新增</button>
+    </div>
+    <p class="page__lead">每月的收支明細以 PDF 檔公布在「隨喜添香」頁。</p>
+
+    <!-- 列表 -->
+    <section id="list-view" aria-label="善款收支列表">
+      <div class="toolbar">
+        <input class="input toolbar__search" type="search" id="search" placeholder="搜尋名稱" aria-label="搜尋名稱">
+        <select class="input" id="status-filter" aria-label="依狀態篩選">
+          <option value="">全部狀態</option>
+          <option value="live">已發布</option>
+          <option value="draft">草稿</option>
+        </select>
+        <span class="toolbar__count" id="count"></span>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <p class="empty" id="list-message" hidden></p>
+      <div class="rows-more">
+        <button class="btn" type="button" id="more-button" hidden>顯示更多</button>
+      </div>
+    </section>
+
+    <!-- 新增與編輯的表單：由 js/manager.js 依各單元的欄位設定產生 -->
+    <section id="form-view" hidden></section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="js/client.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/manager.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
