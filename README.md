@@ -67,6 +67,10 @@ admin/              後台系統（見「後台系統」一節）
   vendor/
     supabase.js     官方的 supabase-js 函式庫（2.120.0 版，MIT 授權）
 
+.github/
+  workflows/keep-supabase-active.yml   每天自動查詢資料庫的排程
+  scripts/keep-supabase-active.js      排程實際執行的查詢
+
 database/
   01_tables.sql          建立資料表與公開唯讀規則
   02_sample_data.sql     第一批示意資料
@@ -232,6 +236,18 @@ database/
 
 內文裡貼 HTML 或程式碼不會生效，只會原樣顯示成文字。
 
+## 防止 Supabase 專案被暫停
+
+Supabase 免費方案的專案，一週內資料庫查詢太少就會被暫停。暫停後網站會顯示「資料暫時無法載入」，後台也無法登入。
+
+`.github/workflows/keep-supabase-active.yml` 這個排程每天臺灣時間凌晨 3:17 左右，自動對五張資料表各查詢一次。連線資料直接讀 `js/config.js`，不需要另外設定。
+
+- **手動測試**：GitHub 儲存庫 → **Actions** → 左側選 **Keep Supabase active** → **Run workflow**。十幾秒後出現綠色勾勾代表成功。
+- **排程只認 `main` 分支**，檔案要合併到 `main` 才會生效。
+- **儲存庫超過 60 天沒有任何提交時，GitHub 會自動停用排程並寄信通知。** 內容現在都從後台編輯，不會產生提交，所以這種情況有可能發生。收到通知後，到 Actions 分頁選這個排程，按 **Enable workflow** 即可恢復。
+- **查詢失敗時**排程會顯示紅色叉叉，GitHub 會寄信通知。先確認 Supabase 專案是否被暫停。
+- **專案真的被暫停時**：登入 Supabase 後台，專案頁面會顯示已暫停，按恢復的按鈕，等幾分鐘即可。資料與設定都會保留。
+
 ## 分享連結的預覽
 
 各頁的 `<head>` 有一組 `og:` 開頭的 meta 標籤，決定連結貼到 LINE、Facebook 時顯示的標題、說明與圖片（`assets/img/share.jpg`）。
@@ -249,6 +265,6 @@ database/
 1. 靜態網站：完成。
 2. 接上 Supabase：完成。
 3. 消息與文章的內文頁、分享用的 meta 標籤：完成。
-4. 後台系統：程式已備妥，待驗收。
+4. 後台系統：完成。
 5. 填入正式內容，更換宮印、題字、對聯。
 6. 上線：接 LINE 圖文選單與社群連結。

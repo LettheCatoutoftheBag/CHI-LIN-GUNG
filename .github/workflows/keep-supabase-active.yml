@@ -1,0 +1,35 @@
+# ============================================================
+# 齊麟宮官網｜防止 Supabase 專案因閒置被暫停
+#
+# 每天自動對資料庫查詢一次（實際的查詢寫在 .github/scripts/keep-supabase-active.js）。
+#
+# 注意：
+# 1. GitHub 只執行預設分支（main）上的排程，這個檔案要合併到 main 才會生效。
+# 2. 公開儲存庫超過 60 天沒有任何提交時，GitHub 會自動停用排程並寄信通知。
+#    收到通知後，到 Actions 分頁選「Keep Supabase active」，按「Enable workflow」即可恢復。
+# 3. 查詢失敗時這個排程會顯示紅色叉叉，GitHub 會寄信通知。
+#
+# 手動測試：Actions 分頁 → Keep Supabase active → Run workflow。
+# ============================================================
+
+name: Keep Supabase active
+
+on:
+  schedule:
+    # 每天 UTC 19:17，也就是臺灣時間凌晨 3:17
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+# 這個排程不需要任何儲存庫權限
+permissions: {}
+
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the repository files
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" repo
+
+      - name: Query the database
+        run: node repo/.github/scripts/keep-supabase-active.js
