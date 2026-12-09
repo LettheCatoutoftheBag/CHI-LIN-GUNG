@@ -196,6 +196,7 @@ button {
   min-height: 54px;
   padding: 0 30px;
   border: 1px solid transparent;
+  background: transparent;
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 19px;

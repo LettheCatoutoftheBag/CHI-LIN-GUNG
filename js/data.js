@@ -32,6 +32,36 @@
     return Number(value).toLocaleString('zh-TW');
   }
 
+  // 網址上的 id 只接受正整數，其餘一律視為沒有
+  function toId(value) {
+    var text = String(value == null ? '' : value);
+    return /^\d{1,12}$/.test(text) && Number(text) > 0 ? Number(text) : null;
+  }
+
+  // 資料表的一列 → 頁面使用的格式
+  function mapNews(row) {
+    return {
+      id: row.id,
+      date: formatDate(row.display_date),
+      lunar: row.lunar_text || '',
+      tag: row.tag,
+      title: row.title,
+      desc: row.summary || '',
+      content: row.content || ''
+    };
+  }
+
+  function mapArticle(row) {
+    return {
+      id: row.id,
+      category: row.category,
+      date: formatDate(row.published_at),
+      title: row.title,
+      desc: row.summary || '',
+      content: row.content || ''
+    };
+  }
+
   // ---------- 讀取 Supabase ----------
 
   // 向 Supabase 的 Data API 讀取一張資料表；query 是篩選與排序條件
@@ -45,30 +75,35 @@
     });
   }
 
+  // 讀取單獨一列；找不到時回傳 null
+  function fetchOne(table, columns, id, map) {
+    var safeId = toId(id);
+    if (!safeId) {
+      return Promise.resolve(null);
+    }
+    return fetchRows(table, 'select=' + columns + '&id=eq.' + safeId + '&limit=1').then(function (rows) {
+      return rows.length ? map(rows[0]) : null;
+    });
+  }
+
   var fromDatabase = {
+    // 列表不取內文，減少傳輸量
     getNews: function () {
       return fetchRows('site_news', 'select=id,display_date,lunar_text,tag,title,summary&order=display_date.desc,id.desc&limit=300')
-        .then(function (rows) {
-          return rows.map(function (row) {
-            return {
-              id: row.id,
-              date: formatDate(row.display_date),
-              lunar: row.lunar_text || '',
-              tag: row.tag,
-              title: row.title,
-              desc: row.summary || ''
-            };
-          });
-        });
+        .then(function (rows) { return rows.map(mapNews); });
+    },
+
+    getNewsItem: function (id) {
+      return fetchOne('site_news', 'id,display_date,lunar_text,tag,title,summary,content', id, mapNews);
     },
 
     getArticles: function () {
-      return fetchRows('site_articles', 'select=id,category,title,summary&order=published_at.desc,id.desc&limit=300')
-        .then(function (rows) {
-          return rows.map(function (row) {
-            return { id: row.id, category: row.category, title: row.title, desc: row.summary || '' };
-          });
-        });
+      return fetchRows('site_articles', 'select=id,category,published_at,title,summary&order=published_at.desc,id.desc&limit=300')
+        .then(function (rows) { return rows.map(mapArticle); });
+    },
+
+    getArticle: function (id) {
+      return fetchOne('site_articles', 'id,category,published_at,title,summary,content', id, mapArticle);
     },
 
     getDeities: function () {
@@ -115,22 +150,30 @@
   // ---------- 示意資料（還沒接資料庫時使用） ----------
 
   var SAMPLE_NEWS = [
-    { id: 1, date: '[發布日期]', lunar: '', tag: '公告', title: '齊麟宮官方網站啟用', desc: '宮務公告、祭典日程與善款收支，日後皆於本站公布。' },
-    { id: 2, date: '2027.02.06', lunar: '農曆正月初一', tag: '祭典', title: '丁未年新春開廟門・祈福上香', desc: '[開廟門時間與儀程]' },
-    { id: 3, date: '[國曆日期]', lunar: '農曆六月廿四', tag: '祭典', title: '關聖帝君聖誕千秋・祝壽大典', desc: '[祝壽儀程與報名方式]' },
-    { id: 4, date: '[發布日期]', lunar: '', tag: '公告', title: '問事請先預約', desc: '請加入 LINE 官方帳號，由圖文選單預約時段。' },
-    { id: 5, date: '[活動日期]', lunar: '', tag: '活動', title: '[活動名稱]', desc: '[活動時間、地點與參加方式]' },
-    { id: 6, date: '[發布日期]', lunar: '', tag: '宣導', title: '入廟參拜禮儀', desc: '[衣著、敬香與拍攝規定]' },
-    { id: 7, date: '[發布日期]', lunar: '', tag: '宣導', title: '[宣導主題]', desc: '[宣導內容摘要]' }
+    {
+      id: 1, date: '[發布日期]', lunar: '', tag: '公告', title: '齊麟宮官方網站啟用',
+      desc: '宮務公告、祭典日程與善款收支，日後皆於本站公布。',
+      content: '齊麟宮官方網站今日啟用，往後宮裡的大小事都會公布在這裡。\n\n## 網站上有什麼\n\n- **歲時盛事**：宮務公告、祭典與活動消息\n- **明心講堂**：神明典故與參拜禮儀\n- **開基緣起**：沿革、奉祀神尊與參拜資訊\n- **隨喜添香**：捐款帳戶、善款收支與芳名錄\n\n## 問事與洽詢\n\n問事請先預約，詳見[參拜資訊](about.html#visit)。\n\n> 這一則是內文格式的示範，正式內容請到資料庫修改。'
+    },
+    { id: 2, date: '2027.02.06', lunar: '農曆正月初一', tag: '祭典', title: '丁未年新春開廟門・祈福上香', desc: '[開廟門時間與儀程]', content: '' },
+    { id: 3, date: '[國曆日期]', lunar: '農曆六月廿四', tag: '祭典', title: '關聖帝君聖誕千秋・祝壽大典', desc: '[祝壽儀程與報名方式]', content: '' },
+    { id: 4, date: '[發布日期]', lunar: '', tag: '公告', title: '問事請先預約', desc: '請加入 LINE 官方帳號，由圖文選單預約時段。', content: '' },
+    { id: 5, date: '[活動日期]', lunar: '', tag: '活動', title: '[活動名稱]', desc: '[活動時間、地點與參加方式]', content: '' },
+    { id: 6, date: '[發布日期]', lunar: '', tag: '宣導', title: '入廟參拜禮儀', desc: '[衣著、敬香與拍攝規定]', content: '' },
+    { id: 7, date: '[發布日期]', lunar: '', tag: '宣導', title: '[宣導主題]', desc: '[宣導內容摘要]', content: '' }
   ];
 
   var SAMPLE_ARTICLES = [
-    { id: 1, category: '神明典故', title: '關聖帝君為什麼又稱「恩主公」？', desc: '從關羽到帝君，民間信仰裡的稱號是怎麼來的。' },
-    { id: 2, category: '參拜禮儀', title: '進廟拜拜，順序怎麼走？', desc: '先拜哪一爐、香怎麼上，一次說清楚。' },
-    { id: 3, category: '問事須知', title: '擲筊怎麼看：聖筊、笑筊、陰筊', desc: '三種筊象各代表什麼，請示時該怎麼問。' },
-    { id: 4, category: '神明典故', title: '神像手上那本書是什麼？', desc: '「夜讀春秋」的造型有什麼含意。' },
-    { id: 5, category: '參拜禮儀', title: '供品怎麼準備？', desc: '鮮花、水果、素果，哪些合適、哪些要避開。' },
-    { id: 6, category: '歲時節俗', title: '農曆六月廿四，關聖帝君聖誕', desc: '祝壽大典在做什麼，信眾可以怎麼參與。' }
+    { id: 1, category: '神明典故', date: '[發布日期]', title: '關聖帝君為什麼又稱「恩主公」？', desc: '從關羽到帝君，民間信仰裡的稱號是怎麼來的。', content: '' },
+    {
+      id: 2, category: '參拜禮儀', date: '[發布日期]', title: '進廟拜拜，順序怎麼走？',
+      desc: '先拜哪一爐、香怎麼上，一次說清楚。',
+      content: '[這一篇是內文格式的示範，正式內容待寫。]\n\n## 進廟之前\n\n[第一段內文]\n\n## 參拜順序\n\n1. [第一步]\n2. [第二步]\n3. [第三步]\n\n## 常見問題\n\n**[問題]**\n[回答]'
+    },
+    { id: 3, category: '問事須知', date: '[發布日期]', title: '擲筊怎麼看：聖筊、笑筊、陰筊', desc: '三種筊象各代表什麼，請示時該怎麼問。', content: '' },
+    { id: 4, category: '神明典故', date: '[發布日期]', title: '神像手上那本書是什麼？', desc: '「夜讀春秋」的造型有什麼含意。', content: '' },
+    { id: 5, category: '參拜禮儀', date: '[發布日期]', title: '供品怎麼準備？', desc: '鮮花、水果、素果，哪些合適、哪些要避開。', content: '' },
+    { id: 6, category: '歲時節俗', date: '[發布日期]', title: '農曆六月廿四，關聖帝君聖誕', desc: '祝壽大典在做什麼，信眾可以怎麼參與。', content: '' }
   ];
 
   var SAMPLE_DEITIES = [
@@ -160,9 +203,17 @@
     }));
   }
 
+  function findOne(list, id) {
+    var safeId = toId(id);
+    var found = list.filter(function (item) { return item.id === safeId; })[0];
+    return Promise.resolve(found ? Object.assign({}, found) : null);
+  }
+
   var fromSample = {
     getNews: function () { return copy(SAMPLE_NEWS); },
+    getNewsItem: function (id) { return findOne(SAMPLE_NEWS, id); },
     getArticles: function () { return copy(SAMPLE_ARTICLES); },
+    getArticle: function (id) { return findOne(SAMPLE_ARTICLES, id); },
     getDeities: function () { return copy(SAMPLE_DEITIES); },
     getReports: function () { return copy(SAMPLE_REPORTS); },
     getDonors: function () { return copy(SAMPLE_DONORS); }

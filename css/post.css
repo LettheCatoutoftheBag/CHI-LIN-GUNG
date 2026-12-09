@@ -1,0 +1,210 @@
+/* ==========================================================
+   齊麟宮官網｜post.css
+   內文頁專用（news.html 消息內文、article.html 文章內文）
+   ========================================================== */
+
+/* 內文頁的橫幅比列表頁矮一些 */
+.page-banner--compact .page-banner__inner {
+  padding-top: 36px;
+  padding-bottom: 84px;
+}
+
+.page-banner--compact .page-banner__title {
+  font-size: clamp(48px, 6vw, 72px);
+}
+
+/* 麵包屑最後一段是文章標題，太長時截斷 */
+.breadcrumb__current--title {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-section {
+  padding-top: 64px;
+  padding-bottom: 88px;
+  background: var(--paper-light);
+}
+
+/* 內文欄寬控制在一行約 38 個字，閱讀起來不費力 */
+.post {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.post__category {
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--red);
+}
+
+.post__date {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
+
+.post__title {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(30px, 4.2vw, 44px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.post__lead {
+  margin-top: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  font-size: 22px;
+  line-height: 1.9;
+  color: var(--text-soft);
+}
+
+/* ---------- 內文排版（由 js/markup.js 產生的內容） ---------- */
+.post__body {
+  margin-top: 32px;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.post__body > * + * {
+  margin-top: 1.2em;
+}
+
+.post__body h2 {
+  margin-top: 2em;
+  padding-left: 16px;
+  border-left: 5px solid var(--red);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.post__body h3 {
+  margin-top: 1.8em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.5;
+  color: var(--red);
+}
+
+.post__body ul,
+.post__body ol {
+  padding-left: 1.6em;
+}
+
+.post__body ul {
+  list-style: disc;
+}
+
+.post__body ol {
+  list-style: decimal;
+}
+
+.post__body li + li {
+  margin-top: 0.4em;
+}
+
+.post__body li::marker {
+  color: var(--red);
+}
+
+.post__body blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--font-serif);
+  color: var(--text-soft);
+}
+
+.post__body figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.post__body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.post__body figcaption {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.post__body strong {
+  font-weight: 700;
+}
+
+/* ---------- 文末：回列表、複製連結 ---------- */
+.post__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.post__copy-status {
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.post__message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  font-size: 20px;
+}
+
+/* ---------- 其他消息／其他文章 ---------- */
+.post-more {
+  padding-top: 64px;
+  padding-bottom: 88px;
+  background: var(--paper);
+}
+
+.post-more__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.post-more__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.post-more[hidden] {
+  display: none;
+}

@@ -43,31 +43,38 @@
     next: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg>'
   };
 
-  // 一則消息
+  // 類型標籤，例：<span class="pill pill--ritual">祭典</span>
+  function tagPill(tag) {
+    return '<span class="pill ' + (TAG_CLASS[tag] || '') + '">' + escapeHtml(tag) + '</span>';
+  }
+
+  // 一則消息；整列可點，連到內文頁 news.html
   function newsRow(item) {
     var lunar = item.lunar ? '<span class="news-row__lunar">' + escapeHtml(item.lunar) + '</span>' : '';
     return '' +
       '<li class="news-row">' +
-        '<div class="news-row__date"><span class="news-row__day">' + escapeHtml(item.date) + '</span>' + lunar + '</div>' +
-        '<span class="pill ' + (TAG_CLASS[item.tag] || '') + '">' + escapeHtml(item.tag) + '</span>' +
-        '<div class="news-row__body">' +
-          '<h3 class="news-row__title">' + escapeHtml(item.title) + '</h3>' +
-          '<p class="news-row__desc">' + escapeHtml(item.desc) + '</p>' +
-        '</div>' +
+        '<a class="news-row__link" href="news.html?id=' + encodeURIComponent(item.id) + '">' +
+          '<span class="news-row__date"><span class="news-row__day">' + escapeHtml(item.date) + '</span>' + lunar + '</span>' +
+          tagPill(item.tag) +
+          '<span class="news-row__body">' +
+            '<span class="news-row__title">' + escapeHtml(item.title) + '</span>' +
+            '<span class="news-row__desc">' + escapeHtml(item.desc) + '</span>' +
+          '</span>' +
+        '</a>' +
       '</li>';
   }
 
-  // 一張文章卡片；dark 為 true 時用深色底
+  // 一張文章卡片；整張可點，連到內文頁 article.html。dark 為 true 時用深色底
   function articleCard(item, dark) {
     var mark = CATEGORY_MARK[item.category] || '信';
     return '' +
-      '<article class="article-card' + (dark ? ' article-card--dark' : '') + '">' +
+      '<a class="article-card' + (dark ? ' article-card--dark' : '') + '" href="article.html?id=' + encodeURIComponent(item.id) + '">' +
         '<span class="article-card__mark" aria-hidden="true">' + mark + '</span>' +
-        '<p class="article-card__cat">' + escapeHtml(item.category) + '</p>' +
-        '<h3 class="article-card__title">' + escapeHtml(item.title) + '</h3>' +
-        '<p class="article-card__desc">' + escapeHtml(item.desc) + '</p>' +
+        '<span class="article-card__cat">' + escapeHtml(item.category) + '</span>' +
+        '<span class="article-card__title">' + escapeHtml(item.title) + '</span>' +
+        '<span class="article-card__desc">' + escapeHtml(item.desc) + '</span>' +
         '<span class="article-card__more">閱讀全文 →</span>' +
-      '</article>';
+      '</a>';
   }
 
   // 資料讀取失敗時，畫面顯示的文字；詳細原因寫在瀏覽器的主控台（按 F12 查看）
@@ -80,6 +87,7 @@
   window.QilinRender = {
     escapeHtml: escapeHtml,
     icons: ICONS,
+    tagPill: tagPill,
     newsRow: newsRow,
     articleCard: articleCard,
     errorText: ERROR_TEXT,

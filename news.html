@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歲時盛事｜齊麟宮</title>
+  <meta name="description" content="齊麟宮最新消息：宮務公告、祭典、活動與宣導。">
+  <meta property="og:site_name" content="齊麟宮">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="歲時盛事｜齊麟宮">
+  <meta property="og:description" content="齊麟宮最新消息：宮務公告、祭典、活動與宣導。">
+  <meta property="og:image" content="https://letthecatoutofthebag.github.io/CHI-LIN-GUNG/assets/img/share.jpg">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/post.css">
+</head>
+<!-- data-page 決定選單標示哪一項；data-post-type 告訴 js/post.js 這是消息內文 -->
+<body data-page="events" data-post-type="news">
+
+  <!-- 共用頁首：由 js/layout.js 產生 -->
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- 內頁橫幅 -->
+    <section class="page-banner page-banner--compact">
+      <img class="page-banner__bg" src="assets/img/banner-bg.svg" alt="" aria-hidden="true">
+      <div class="container page-banner__inner">
+        <p class="page-banner__title">歲時盛事</p>
+      </div>
+    </section>
+
+    <!-- 麵包屑導覽：最後一段的標題由 js/post.js 填入 -->
+    <nav class="breadcrumb" aria-label="頁面路徑">
+      <ol class="container breadcrumb__list">
+        <li><a href="index.html">首頁</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">›</li>
+        <li><a href="events.html">歲時盛事</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">›</li>
+        <li class="breadcrumb__current breadcrumb__current--title" id="crumb-title" aria-current="page"></li>
+      </ol>
+    </nav>
+
+    <!-- 內文：由 js/post.js 依網址上的 id 讀取並產生 -->
+    <section class="post-section">
+      <div class="container">
+        <article class="post" id="post" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- 其他消息：有資料才顯示 -->
+    <section class="post-more" id="post-more" hidden>
+      <div class="container post-more__inner">
+        <h2 class="post-more__title">其他消息</h2>
+        <ul class="news-list" id="post-more-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 共用頁尾：由 js/layout.js 產生 -->
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/markup.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/post.js"></script>
+</body>
+</html>

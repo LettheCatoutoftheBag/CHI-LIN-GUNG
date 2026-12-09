@@ -92,12 +92,30 @@
 }
 
 .news-row {
+  border-bottom: 1px solid var(--line);
+}
+
+/* 整列是一個連結，點了進內文頁 */
+.news-row__link {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 28px;
   padding: 24px 8px;
-  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.news-row__link,
+.news-row__link:hover {
+  color: var(--text);
+}
+
+.news-row__link:hover {
+  background: rgba(166, 30, 24, 0.05);
+}
+
+.news-row__link:hover .news-row__title {
+  color: var(--red);
 }
 
 .news-row__date {
@@ -170,7 +188,17 @@
   padding: 34px 30px 28px;
   border: 1px solid var(--line);
   background: var(--paper-light);
+  text-decoration: none;
+}
+
+/* 整張卡片是一個連結，點了進內文頁 */
+.article-card,
+.article-card:hover {
   color: var(--text);
+}
+
+.article-card:hover {
+  border-color: var(--red);
 }
 
 .article-card__mark {
@@ -227,7 +255,15 @@
 .article-card--dark {
   border-color: var(--slate-line);
   background: var(--slate-card);
+}
+
+.article-card--dark,
+.article-card--dark:hover {
   color: var(--text-on-dark);
+}
+
+.article-card--dark:hover {
+  border-color: var(--gold);
 }
 
 .article-card--dark .article-card__mark {
