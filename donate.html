@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隨喜添香｜齊麟宮</title>
+  <meta name="description" content="齊麟宮捐款帳戶、善款收支明細與芳名錄。">
+  <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/donate.css">
+</head>
+<body data-page="donate">
+
+  <!-- 共用頁首：由 js/layout.js 產生 -->
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- 內頁橫幅 -->
+    <section class="page-banner">
+      <img class="page-banner__bg" src="assets/img/banner-bg.svg" alt="" aria-hidden="true">
+      <div class="container page-banner__inner">
+        <h1 class="page-banner__title">隨喜添香</h1>
+        <p class="page-banner__sub">捐款帳戶・善款收支・芳名錄</p>
+      </div>
+    </section>
+
+    <!-- 麵包屑導覽 -->
+    <nav class="breadcrumb" aria-label="頁面路徑">
+      <ol class="container breadcrumb__list">
+        <li><a href="index.html">首頁</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">›</li>
+        <li class="breadcrumb__current" aria-current="page">隨喜添香</li>
+      </ol>
+    </nav>
+
+    <!-- 說明與捐款帳戶：帳戶資料來自 js/config.js -->
+    <section class="donate-section">
+      <div class="container donate-intro">
+        <div class="donate-intro__text">
+          <p class="donate-intro__lead">香油隨喜，不拘多寡。</p>
+          <p>善款用於宮務與祭典，收支明細定期公告，供十方善信查閱。</p>
+          <p>匯款後請以 LINE 官方帳號告知姓名與金額，以利登錄芳名。</p>
+        </div>
+        <div class="account-card">
+          <h2 class="account-card__title">捐款帳戶</h2>
+          <dl class="account-card__list">
+            <div class="account-card__row"><dt>銀行</dt><dd data-setting="bank.name"></dd></div>
+            <div class="account-card__row"><dt>戶名</dt><dd data-setting="bank.holder"></dd></div>
+            <div class="account-card__row"><dt>帳號</dt><dd data-setting="bank.account"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 善款收支明細：PDF 列表由 js/donate.js 產生 -->
+    <section class="donate-section donate-section--light" id="reports">
+      <div class="container donate-section__inner">
+        <h2 class="section-title section-title--sm">善款收支</h2>
+        <div class="report-list" id="report-list"></div>
+      </div>
+    </section>
+
+    <!-- 芳名錄：表格內容由 js/donate.js 產生 -->
+    <section class="donate-section donate-section--last">
+      <div class="container donate-section__inner">
+        <h2 class="section-title section-title--sm">芳名錄</h2>
+        <div class="table-wrap">
+          <table class="donor-table">
+            <thead>
+              <tr>
+                <th scope="col">日期</th>
+                <th scope="col">芳名</th>
+                <th scope="col" class="is-number">金額</th>
+                <th scope="col">用途</th>
+              </tr>
+            </thead>
+            <tbody id="donor-rows"></tbody>
+          </table>
+        </div>
+        <p class="donate-note">希望不具名者，芳名以「善信」顯示。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 共用頁尾：由 js/layout.js 產生 -->
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/donate.js"></script>
+</body>
+</html>

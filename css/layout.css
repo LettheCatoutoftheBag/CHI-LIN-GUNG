@@ -1,0 +1,263 @@
+/* ==========================================================
+   齊麟宮官網｜layout.css
+   全站共用區塊：頁首、回紋飾帶、頁尾、內頁橫幅、麵包屑導覽
+   ========================================================== */
+
+/* ---------- 回紋飾帶 ---------- */
+.meander {
+  display: block;
+  width: 100%;
+  height: 18px;
+  object-fit: cover;
+}
+
+/* ---------- 頁首 ---------- */
+.site-header {
+  background: var(--ink);
+  color: var(--gold-pale);
+  font-family: var(--font-serif);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 32px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.site-brand,
+.site-brand:hover {
+  color: var(--gold);
+}
+
+.site-brand__seal {
+  width: 50px;
+  height: 50px;
+}
+
+.site-brand__name {
+  font-family: var(--font-brush);
+  font-size: 54px;
+  line-height: 1.1;
+  letter-spacing: -0.08em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 2.6vw, 44px);
+  font-weight: 700;
+  font-size: clamp(16px, 1.1vw + 12px, 23px);
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+
+.site-nav__link {
+  padding: 12px 0 8px;
+  border-bottom: 3px solid transparent;
+  color: var(--gold-pale);
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: #FFFFFF;
+}
+
+.site-nav__link[aria-current="page"] {
+  border-bottom-color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .site-header__inner {
+    justify-content: center;
+  }
+
+  .site-nav {
+    justify-content: center;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ---------- 頁尾 ---------- */
+.site-footer {
+  background: var(--ink);
+  color: #D9D4CE;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 34px;
+  padding-bottom: 22px;
+  text-align: center;
+}
+
+.site-footer .site-brand__seal {
+  width: 52px;
+  height: 52px;
+}
+
+.site-footer__info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 48px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.site-footer__item {
+  display: flex;
+  gap: 14px;
+}
+
+.site-footer__label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 20px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.social-list {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+
+.social-link,
+.social-link:hover {
+  color: var(--gold-pale);
+}
+
+.social-link:hover {
+  background: rgba(224, 188, 94, 0.14);
+}
+
+.site-footer__copyright {
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid #3A3633;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-on-dark-faint);
+}
+
+/* ---------- 內頁橫幅 ---------- */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--red-mid);
+  background-image: radial-gradient(ellipse at 50% 100%, var(--red-bright) 0%, var(--red-mid) 55%, var(--red-deep) 100%);
+  color: var(--gold-pale);
+}
+
+.page-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.page-banner__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 56px;
+  padding-bottom: 96px;
+  text-align: center;
+}
+
+.page-banner__title {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: clamp(64px, 8vw, 104px);
+  line-height: 1.15;
+  color: var(--gold-bright);
+  text-shadow: 0 3px 0 rgba(60, 8, 6, 0.5);
+}
+
+.page-banner__sub {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(16px, 1.2vw + 8px, 20px);
+  line-height: 1.5;
+  letter-spacing: 0.4em;
+  margin-right: -0.4em;
+  color: var(--gold-soft);
+}
+
+/* ---------- 麵包屑導覽 ---------- */
+.breadcrumb {
+  background: var(--stone-light);
+  border-bottom: 1px solid var(--line);
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.breadcrumb__list a {
+  padding: 6px 0;
+}
+
+.breadcrumb__sep {
+  color: var(--text-faint);
+}
+
+.breadcrumb__current {
+  font-weight: 700;
+}
+
+/* ---------- 內頁通用區塊 ---------- */
+.page-section {
+  padding-top: 56px;
+  padding-bottom: 88px;
+}
+
+.page-section__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}

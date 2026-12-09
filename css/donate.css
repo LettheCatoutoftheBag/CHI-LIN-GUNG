@@ -1,0 +1,213 @@
+/* ==========================================================
+   齊麟宮官網｜donate.css
+   隨喜添香專用：捐款帳戶、善款收支明細、芳名錄
+   ========================================================== */
+
+.donate-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.donate-section--light {
+  background: var(--paper-light);
+}
+
+.donate-section--last {
+  padding-bottom: 88px;
+}
+
+.donate-section__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- 說明與捐款帳戶 ---------- */
+.donate-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px 56px;
+}
+
+.donate-intro__text {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text-soft);
+}
+
+.donate-intro__lead {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.account-card {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 44px 40px;
+  border: 1px solid var(--line);
+  outline: 1px solid #C9A24B;
+  outline-offset: -9px;
+  background: var(--paper-light);
+}
+
+.account-card__title {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.15;
+  color: var(--red);
+}
+
+.account-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.account-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.account-card__row dt {
+  flex: 0 0 3em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--red);
+}
+
+.account-card__row dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 善款收支明細（PDF 列表） ---------- */
+.report-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ink-soft);
+}
+
+.report-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.report-row,
+.report-row:hover {
+  color: var(--text);
+}
+
+.report-row:hover {
+  background: rgba(166, 30, 24, 0.05);
+}
+
+.report-row__icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  color: var(--red);
+}
+
+.report-row__title {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.report-row__action {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+
+/* ---------- 芳名錄 ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.donor-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 20px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.donor-table th,
+.donor-table td {
+  padding: 14px 18px;
+}
+
+.donor-table thead tr {
+  background: var(--ink-soft);
+  color: var(--paper-light);
+  font-family: var(--font-serif);
+}
+
+.donor-table th {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.donor-table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.donor-table tbody tr:nth-child(even) {
+  background: var(--paper-light);
+}
+
+.donor-table .is-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 手機：縮小字級與間距，讓四欄不必左右捲動就看得到 */
+@media (max-width: 760px) {
+  .donor-table {
+    min-width: 0;
+    font-size: 17px;
+  }
+
+  .donor-table th,
+  .donor-table td {
+    padding: 12px 8px;
+  }
+
+  .donor-table th {
+    letter-spacing: 0.05em;
+  }
+}
+
+.donate-note {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}

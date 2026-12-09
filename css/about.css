@@ -1,0 +1,286 @@
+/* ==========================================================
+   齊麟宮官網｜about.css
+   開基緣起專用：沿革、奉祀神尊走馬燈、參拜資訊與地圖
+   （直書標題 .vertical-title、照片框 .photo-placeholder 定義在 components.css）
+   ========================================================== */
+
+/* ---------- 沿革 ---------- */
+.history {
+  padding-top: 84px;
+  padding-bottom: 84px;
+  background: var(--paper-light);
+}
+
+.history__inner {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px 56px;
+}
+
+.history .vertical-title {
+  letter-spacing: 0.2em;
+}
+
+.history__text {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text-soft);
+}
+
+.history__photo {
+  flex: 1.2 1 420px;
+  min-width: 0;
+}
+
+/* ---------- 奉祀神尊走馬燈 ---------- */
+.deities {
+  padding-top: 76px;
+  padding-bottom: 64px;
+  background: var(--slate);
+  color: var(--text-on-dark);
+}
+
+.deities__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 原生橫向捲動＋吸附：手機可直接左右滑 */
+.deities__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.deities__track::-webkit-scrollbar {
+  display: none;
+}
+
+.deity {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 64px;
+}
+
+.deity__frame {
+  flex: 0 1 380px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--gold);
+}
+
+.deity__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.deity__photo--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3A3633;
+  color: var(--text-on-dark-soft);
+  font-size: 17px;
+}
+
+.deity__body {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.deity__role {
+  padding: 6px 18px;
+  border: 1px solid var(--gold);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.deity__name {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 88px);
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+.deity__intro {
+  font-size: 20px;
+  line-height: 2;
+  color: #D9D4CE;
+}
+
+.deity__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid var(--slate-line);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.deity__meta-label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.deities__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.deities__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.deities__tab {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold-pale);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.deities__tab:hover {
+  background: rgba(224, 188, 94, 0.14);
+}
+
+.deities__tab[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.round-btn:hover {
+  background: rgba(224, 188, 94, 0.14);
+}
+
+/* 手機：聖號按鈕排在上面，左右箭頭並排在下面 */
+@media (max-width: 760px) {
+  .deities__tabs {
+    order: -1;
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- 參拜資訊與地圖 ---------- */
+.visit {
+  padding-top: 76px;
+  padding-bottom: 88px;
+  background: var(--stone);
+}
+
+.visit__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.visit__inner > .section-title {
+  text-align: center;
+}
+
+.visit__cols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 32px 48px;
+}
+
+.visit__info {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.visit__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.visit__item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.visit__map {
+  flex: 1.2 1 420px;
+  min-width: 0;
+  min-height: 360px;
+  border: 1px solid var(--line-strong);
+  background: #C4BFB9;
+}
+
+.visit__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+.visit__map-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 360px;
+  padding: 24px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-soft);
+}

@@ -1,0 +1,343 @@
+/* ==========================================================
+   齊麟宮官網｜components.css
+   多頁共用的元件：類型標籤、篩選按鈕、消息列表、文章卡片、分頁
+   ========================================================== */
+
+/* ---------- 類型標籤 ---------- */
+.pill {
+  flex: 0 0 auto;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  background: var(--line);
+  color: var(--ink-soft);
+}
+
+.pill--notice {
+  background: var(--ink-soft);
+  color: var(--paper-light);
+}
+
+.pill--ritual {
+  background: var(--red);
+  color: var(--paper-light);
+}
+
+.pill--event {
+  background: #C9A24B;
+  color: var(--ink);
+}
+
+.pill--advocacy {
+  background: var(--line);
+  color: var(--ink-soft);
+}
+
+/* ---------- 篩選列 ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter__btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.filter__btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.filter__btn[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--paper-light);
+}
+
+.toolbar__count {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- 消息列表 ---------- */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ink-soft);
+}
+
+.news-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 24px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-row__date {
+  flex: 0 0 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.news-row__day {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-row__lunar {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.news-row__body {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.news-row__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.news-row__desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  padding: 40px 8px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+/* ---------- 文章卡片 ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+
+.article-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 34px 30px 28px;
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+  color: var(--text);
+}
+
+.article-card__mark {
+  position: absolute;
+  right: -8px;
+  top: -14px;
+  font-family: var(--font-brush);
+  font-size: 160px;
+  line-height: 1;
+  color: rgba(166, 30, 24, 0.1);
+}
+
+.article-card__cat,
+.article-card__title,
+.article-card__desc,
+.article-card__more {
+  position: relative;
+}
+
+.article-card__cat {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.25em;
+  color: var(--red);
+}
+
+.article-card__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.article-card__desc {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.article-card__more {
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  color: var(--red);
+}
+
+/* 深色底版本（首頁明心講堂區塊） */
+.article-card--dark {
+  border-color: var(--slate-line);
+  background: var(--slate-card);
+  color: var(--text-on-dark);
+}
+
+.article-card--dark .article-card__mark {
+  color: rgba(224, 188, 94, 0.18);
+}
+
+.article-card--dark .article-card__cat {
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.article-card--dark .article-card__desc {
+  color: var(--text-on-dark-soft);
+}
+
+.article-card--dark .article-card__more {
+  color: var(--gold-pale);
+}
+
+/* ---------- 分頁 ---------- */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination__btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text-soft);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.pagination__btn:hover:not(:disabled) {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.pagination__btn[aria-current="page"] {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--paper-light);
+}
+
+.pagination__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- 直書書法標題（首頁與開基緣起共用） ---------- */
+.vertical-title {
+  flex: 0 0 auto;
+  writing-mode: vertical-rl;
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: clamp(56px, 6.5vw, 84px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+@media (max-width: 760px) {
+  .vertical-title {
+    flex: 1 1 100%;
+    writing-mode: horizontal-tb;
+  }
+}
+
+/* ---------- 照片框（首頁與開基緣起共用） ---------- */
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--stone);
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.photo-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ---------- 參拜資訊項目（首頁與開基緣起共用） ---------- */
+.visit-item__icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  color: var(--red);
+}
+
+.visit-item__label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.25em;
+  color: var(--red);
+}
+
+.visit-item__value {
+  font-size: 20px;
+  line-height: 1.7;
+}

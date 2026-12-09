@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>明心講堂｜齊麟宮</title>
+  <meta name="description" content="齊麟宮明心講堂：神明典故、參拜禮儀、問事須知與歲時節俗。">
+  <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="lectures">
+
+  <!-- 共用頁首：由 js/layout.js 產生 -->
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- 內頁橫幅 -->
+    <section class="page-banner">
+      <img class="page-banner__bg" src="assets/img/banner-bg.svg" alt="" aria-hidden="true">
+      <div class="container page-banner__inner">
+        <h1 class="page-banner__title">明心講堂</h1>
+        <p class="page-banner__sub">神明典故・參拜禮儀・歲時節俗</p>
+      </div>
+    </section>
+
+    <!-- 麵包屑導覽 -->
+    <nav class="breadcrumb" aria-label="頁面路徑">
+      <ol class="container breadcrumb__list">
+        <li><a href="index.html">首頁</a></li>
+        <li class="breadcrumb__sep" aria-hidden="true">›</li>
+        <li class="breadcrumb__current" aria-current="page">明心講堂</li>
+      </ol>
+    </nav>
+
+    <!-- 文章列表：分類篩選與卡片由 js/lectures.js 產生 -->
+    <section class="page-section">
+      <div class="container page-section__inner">
+        <div class="toolbar">
+          <div class="filter" id="article-filter" role="group" aria-label="文章分類"></div>
+          <p class="toolbar__count" id="article-count" aria-live="polite"></p>
+        </div>
+        <div class="card-grid" id="article-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 共用頁尾：由 js/layout.js 產生 -->
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/lectures.js"></script>
+</body>
+</html>

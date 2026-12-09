@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>齊麟宮｜主祀關聖帝君</title>
+  <meta name="description" content="齊麟宮官方網站：宮務公告、祭典活動、參拜資訊與善款收支。主祀關聖帝君。">
+  <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+
+  <!-- 共用頁首：由 js/layout.js 產生 -->
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- 主視覺 -->
+    <section class="hero">
+      <img class="hero__sky" src="assets/img/hero-sky.svg" alt="" aria-hidden="true">
+      <img class="hero__waves" src="assets/img/waves.svg" alt="" aria-hidden="true">
+      <img class="hero__deity" src="assets/img/deity-print.webp" alt="關聖帝君神尊">
+
+      <div class="container hero__inner">
+        <div class="hero__top">
+          <p class="couplet">心同日月義同天</p>
+          <h1 class="hero__title">齊麟宮<img class="hero__seal" src="assets/img/seal.svg" alt=""></h1>
+          <p class="couplet">志在春秋功在漢</p>
+        </div>
+
+        <div class="hero__deity-name">
+          <span class="hero__rule" aria-hidden="true"></span>
+          <p>主祀　關聖帝君</p>
+          <span class="hero__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero__bottom">
+          <p class="hero__motto">忠義千秋</p>
+          <div class="hero__btns">
+            <a class="btn btn--gold" href="events.html">近期盛事</a>
+            <a class="btn btn--outline-gold" href="#visit">參拜資訊</a>
+          </div>
+          <p class="hero__motto hero__motto--right">護佑十方</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 歲時盛事：最新 4 則，由 js/home.js 填入 -->
+    <section class="home-section">
+      <div class="container home-section__inner">
+        <div class="home-section__head">
+          <div class="home-section__titles">
+            <p class="eyebrow">最新消息</p>
+            <h2 class="section-title">歲時盛事</h2>
+          </div>
+          <a class="text-link" href="events.html">全部消息 →</a>
+        </div>
+        <ul class="news-list" id="home-news"></ul>
+      </div>
+    </section>
+
+    <!-- 明心講堂：最新 3 篇，由 js/home.js 填入 -->
+    <section class="home-section home-lectures">
+      <div class="container home-section__inner">
+        <div class="home-section__head">
+          <div class="home-section__titles">
+            <p class="eyebrow eyebrow--on-dark">宗教知識</p>
+            <h2 class="section-title section-title--gold">明心講堂</h2>
+          </div>
+          <a class="text-link text-link--gold" href="lectures.html">全部文章 →</a>
+        </div>
+        <div class="card-grid" id="home-articles"></div>
+      </div>
+    </section>
+
+    <!-- 開基緣起 -->
+    <section class="home-about">
+      <div class="container home-about__inner">
+        <h2 class="vertical-title">開基緣起</h2>
+        <div class="home-about__text">
+          <p class="eyebrow">關於本宮</p>
+          <p class="home-about__lead">[沿革摘要：建廟緣由與落成經過，約 80 字]</p>
+          <a class="btn btn--outline-ink" href="about.html">閱讀沿革</a>
+        </div>
+        <div class="home-about__photo">
+          <!-- 有照片後，把下面這行換成：<img class="photo-frame" src="assets/img/檔名.jpg" alt="齊麟宮廟貌"> -->
+          <div class="photo-placeholder">廟貌照片</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 參拜資訊：文字來自 js/config.js -->
+    <section class="home-visit" id="visit">
+      <div class="container home-visit__inner">
+        <h2 class="section-title section-title--ink section-title--sm">參拜資訊</h2>
+        <div class="home-visit__items">
+          <div class="home-visit__item">
+            <svg class="visit-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.3"></circle></svg>
+            <p class="visit-item__label">廟址</p>
+            <p class="visit-item__value" data-setting="address"></p>
+          </div>
+          <div class="home-visit__item">
+            <svg class="visit-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+            <p class="visit-item__label">參拜時間</p>
+            <p class="visit-item__value" data-setting="hours"></p>
+          </div>
+          <div class="home-visit__item">
+            <svg class="visit-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 20l1.3-3.6C3.9 15.1 3 13.4 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"></path></svg>
+            <p class="visit-item__label">問事預約</p>
+            <p class="visit-item__value">LINE 官方帳號圖文選單</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--ink" href="about.html#visit">交通與地圖</a>
+          <a class="btn btn--outline-ink" data-link="lineUrl" href="#">LINE 官方帳號</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 隨喜添香 -->
+    <section class="home-donate">
+      <img class="home-donate__bg" src="assets/img/ink-clouds.svg" alt="" aria-hidden="true">
+      <div class="container home-donate__inner">
+        <div class="home-donate__text">
+          <h2 class="section-title">隨喜添香</h2>
+          <p>香油隨喜，不拘多寡。善款用於宮務與祭典，收支明細定期公告，供十方善信查閱。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="donate.html">捐款帳戶</a>
+          <a class="btn btn--outline-gold" href="donate.html#reports">善款收支明細</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 共用頁尾：由 js/layout.js 產生 -->
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

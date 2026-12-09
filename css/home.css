@@ -1,0 +1,337 @@
+/* ==========================================================
+   齊麟宮官網｜home.css
+   首頁專用：主視覺、各區塊預覽
+   ========================================================== */
+
+/* ---------- 主視覺 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--red-mid);
+  background-image: radial-gradient(ellipse at 50% 34%, var(--red-bright) 0%, var(--red-mid) 55%, var(--red-dark) 100%);
+  color: var(--gold-pale);
+}
+
+/* 背景三層：光芒與祥雲、海水紋、神尊。
+   三者用同一組 clamp 比例縮放，圓光才會對準神尊 */
+.hero__sky {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(992px, 177.8vw, 1600px);
+  max-width: none;
+}
+
+.hero__waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(70px, 9vw, 110px);
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero__deity {
+  position: absolute;
+  top: clamp(34px, 6vw, 54px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(248px, 44.4vw, 400px);
+  height: auto;
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 124px;
+}
+
+.hero__top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 7%, 88px);
+  width: 100%;
+}
+
+.couplet {
+  writing-mode: vertical-rl;
+  padding: 32px 16px 22px;
+  border: 1px solid var(--gold);
+  background: rgba(90, 14, 12, 0.92);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 38px);
+  line-height: 1.45;
+  letter-spacing: 0.3em;
+  color: var(--gold-pale);
+}
+
+.hero__title {
+  position: relative;
+  margin-right: -0.04em;
+  padding-top: clamp(238px, 42.7vw, 384px);
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: clamp(88px, 16vw, 230px);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--gold-bright);
+  text-shadow: 0 5px 0 rgba(60, 8, 6, 0.55), 0 0 30px rgba(90, 14, 12, 0.55);
+}
+
+.hero__seal {
+  box-sizing: content-box;
+  position: absolute;
+  right: -0.1em;
+  bottom: 0.14em;
+  width: 0.2em;
+  height: 0.2em;
+  padding: 4px;
+  background: var(--paper);
+}
+
+.hero__deity-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: min(640px, 100%);
+}
+
+.hero__rule {
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero__deity-name p {
+  margin-right: -0.5em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.5;
+  letter-spacing: 0.5em;
+  white-space: nowrap;
+  color: var(--gold-soft);
+}
+
+.hero__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px clamp(20px, 3.6vw, 52px);
+  margin-top: 4px;
+}
+
+.hero__motto {
+  font-family: var(--font-brush);
+  font-size: clamp(30px, 3.9vw, 56px);
+  line-height: 1.3;
+  color: var(--gold-soft);
+}
+
+.hero__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero__btns .btn {
+  min-height: 60px;
+  padding: 0 clamp(26px, 2.6vw, 38px);
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: 0.2em;
+}
+
+.hero__btns .btn--outline-gold {
+  background: rgba(90, 14, 12, 0.75);
+}
+
+@media (max-width: 760px) {
+  .couplet {
+    display: none;
+  }
+
+  /* 手機：兩句標語排成一列，按鈕另起一列 */
+  .hero__motto--right {
+    order: 2;
+  }
+
+  .hero__btns {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- 區塊共用 ---------- */
+.home-section {
+  padding-top: 76px;
+  padding-bottom: 76px;
+}
+
+.home-section__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.home-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.home-section__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- 明心講堂（深色） ---------- */
+.home-lectures {
+  background: var(--slate);
+  color: var(--text-on-dark);
+}
+
+.home-lectures .card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+/* ---------- 開基緣起預覽 ---------- */
+.home-about {
+  padding-top: 84px;
+  padding-bottom: 84px;
+  background: var(--paper-light);
+}
+
+.home-about__inner {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px 56px;
+}
+
+.home-about__text {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.home-about__lead {
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text-soft);
+}
+
+.home-about__photo {
+  flex: 1.2 1 420px;
+  min-width: 0;
+}
+
+/* ---------- 參拜資訊 ---------- */
+.home-visit {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  background: var(--stone);
+}
+
+.home-visit__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+}
+
+.home-visit__items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 0;
+  width: 100%;
+}
+
+.home-visit__item {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+}
+
+.home-visit .btn-row {
+  justify-content: center;
+}
+
+/* ---------- 隨喜添香（玄墨雲紋） ---------- */
+.home-donate {
+  position: relative;
+  overflow: hidden;
+  background-color: #1F1B1A;
+  background-image: radial-gradient(ellipse at 50% 0%, #3A3431 0%, #221E1D 55%, var(--ink) 100%);
+  color: #E9E4DC;
+}
+
+.home-donate__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-donate__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 56px;
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+
+.home-donate__text {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-donate__text .section-title {
+  color: var(--gold-bright);
+}
+
+.home-donate__text p {
+  max-width: 30em;
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+.home-donate .btn {
+  min-height: 56px;
+  padding: 0 34px;
+}
+
+.home-donate .btn--gold,
+.home-donate .btn--gold:hover {
+  color: var(--ink);
+}
