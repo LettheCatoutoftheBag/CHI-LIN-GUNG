@@ -1,0 +1,14 @@
+# 作業系統與編輯器產生的檔案
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 壓縮檔與備份
+*.zip
+*.bak
+
+# 金鑰與環境設定（絕對不能上傳）
+.env
+.env.*

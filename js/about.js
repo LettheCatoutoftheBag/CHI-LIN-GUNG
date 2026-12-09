@@ -112,13 +112,22 @@
     track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' });
   });
 
-  data.getDeities().then(function (deities) {
-    count = deities.length;
-    track.innerHTML = deities.map(slideHtml).join('');
-    tabsEl.innerHTML = deities.map(function (deity, i) {
-      return '<button type="button" class="deities__tab" data-index="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + render.escapeHtml(deity.name) + '</button>';
-    }).join('');
-  });
+  data.getDeities()
+    .then(function (deities) {
+      count = deities.length;
+      if (!count) {
+        track.innerHTML = '<p class="empty-state empty-state--on-dark">神尊資料整理中。</p>';
+        return;
+      }
+      track.innerHTML = deities.map(slideHtml).join('');
+      tabsEl.innerHTML = deities.map(function (deity, i) {
+        return '<button type="button" class="deities__tab" data-index="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + render.escapeHtml(deity.name) + '</button>';
+      }).join('');
+    })
+    .catch(function (error) {
+      render.reportError(error);
+      track.innerHTML = '<p class="empty-state empty-state--on-dark">' + render.errorText + '</p>';
+    });
 
   // Google 地圖：config.js 有填嵌入網址才顯示地圖
   if (config.mapEmbedUrl) {

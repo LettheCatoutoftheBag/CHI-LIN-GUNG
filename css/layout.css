@@ -109,11 +109,13 @@
   height: 52px;
 }
 
+/* 廟址、參拜時間、線上問事同一列 */
 .site-footer__info {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 48px;
+  align-items: center;
+  gap: 8px 40px;
   font-size: 18px;
   line-height: 1.7;
 }
@@ -135,9 +137,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 10px 20px;
-  font-size: 18px;
-  line-height: 1.7;
+  gap: 8px 16px;
 }
 
 .social-list {

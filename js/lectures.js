@@ -46,14 +46,20 @@
     renderGrid();
   });
 
-  data.getArticles().then(function (articles) {
-    allArticles = articles;
-    articles.forEach(function (item) {
-      if (categories.indexOf(item.category) === -1) {
-        categories.push(item.category);
-      }
+  data.getArticles()
+    .then(function (articles) {
+      allArticles = articles;
+      articles.forEach(function (item) {
+        if (item.category && categories.indexOf(item.category) === -1) {
+          categories.push(item.category);
+        }
+      });
+      renderFilter();
+      renderGrid();
+    })
+    .catch(function (error) {
+      render.reportError(error);
+      countEl.textContent = '';
+      gridEl.innerHTML = '<p class="empty-state">' + render.errorText + '</p>';
     });
-    renderFilter();
-    renderGrid();
-  });
 })();

@@ -149,6 +149,10 @@
   color: var(--text-muted);
 }
 
+.empty-state--on-dark {
+  color: var(--text-on-dark-soft);
+}
+
 /* ---------- 文章卡片 ---------- */
 .card-grid {
   display: grid;

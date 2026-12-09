@@ -10,8 +10,9 @@
   var render = window.QilinRender;
   var perPage = window.SITE_CONFIG.newsPerPage;
 
-  // 篩選用的標籤；要增減類型時改這裡，並在 render.js 的 TAG_CLASS 補上樣式
-  var TAGS = ['全部', '公告', '祭典', '活動', '宣導'];
+  // 標籤的固定順序。資料裡若出現這裡沒有的類型，會自動接在後面；
+  // 要讓新類型有專屬顏色，到 render.js 的 TAG_CLASS 與 components.css 的 .pill--* 補上
+  var BASE_TAGS = ['公告', '祭典', '活動', '宣導'];
 
   var filterEl = document.getElementById('news-filter');
   var countEl = document.getElementById('news-count');
@@ -19,6 +20,7 @@
   var pagerEl = document.getElementById('news-pagination');
 
   var allNews = [];
+  var tags = ['全部'].concat(BASE_TAGS);
   var state = { tag: '全部', page: 1 };
 
   function filtered() {
@@ -28,9 +30,9 @@
   }
 
   function renderFilter() {
-    filterEl.innerHTML = TAGS.map(function (tag) {
+    filterEl.innerHTML = tags.map(function (tag) {
       var pressed = tag === state.tag ? 'true' : 'false';
-      return '<button type="button" class="filter__btn" data-tag="' + tag + '" aria-pressed="' + pressed + '">' + tag + '</button>';
+      return '<button type="button" class="filter__btn" data-tag="' + render.escapeHtml(tag) + '" aria-pressed="' + pressed + '">' + render.escapeHtml(tag) + '</button>';
     }).join('');
   }
 
@@ -87,8 +89,20 @@
   });
 
   renderFilter();
-  data.getNews().then(function (news) {
-    allNews = news;
-    renderList();
-  });
+  data.getNews()
+    .then(function (news) {
+      allNews = news;
+      news.forEach(function (item) {
+        if (item.tag && tags.indexOf(item.tag) === -1) {
+          tags.push(item.tag);
+        }
+      });
+      renderFilter();
+      renderList();
+    })
+    .catch(function (error) {
+      render.reportError(error);
+      countEl.textContent = '';
+      listEl.innerHTML = '<li class="empty-state">' + render.errorText + '</li>';
+    });
 })();

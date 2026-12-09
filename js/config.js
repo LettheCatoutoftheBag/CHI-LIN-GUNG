@@ -25,5 +25,12 @@ window.SITE_CONFIG = {
   },
 
   // 歲時盛事每頁顯示幾則
-  newsPerPage: 6
+  newsPerPage: 6,
+
+  // Supabase 連線資料。兩格都填了，網站才會讀資料庫；
+  // 任一格留空，就顯示 js/data.js 裡的示意資料（方便還沒接資料庫時預覽）。
+  supabase: {
+    url: 'https://hfqyjhwmhjtqfpxpoovj.supabase.co',   // Project URL，例：https://abcdefghijkl.supabase.co
+    key: 'sb_publishable_JTIeoNBxxGBV30YDk33fkA_7ztL8ycA'    // Publishable key（sb_publishable_ 開頭）或舊版的 anon key，這把金鑰本來就是給網頁公開使用的
+  }
 };

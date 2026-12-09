@@ -12,13 +12,25 @@
   var newsList = document.getElementById('home-news');
   var articleGrid = document.getElementById('home-articles');
 
-  data.getNews().then(function (news) {
-    newsList.innerHTML = news.slice(0, 4).map(render.newsRow).join('');
-  });
+  data.getNews()
+    .then(function (news) {
+      newsList.innerHTML = news.length
+        ? news.slice(0, 4).map(render.newsRow).join('')
+        : '<li class="empty-state">目前沒有消息。</li>';
+    })
+    .catch(function (error) {
+      render.reportError(error);
+      newsList.innerHTML = '<li class="empty-state">' + render.errorText + '</li>';
+    });
 
-  data.getArticles().then(function (articles) {
-    articleGrid.innerHTML = articles.slice(0, 3).map(function (item) {
-      return render.articleCard(item, true);
-    }).join('');
-  });
+  data.getArticles()
+    .then(function (articles) {
+      articleGrid.innerHTML = articles.length
+        ? articles.slice(0, 3).map(function (item) { return render.articleCard(item, true); }).join('')
+        : '<p class="empty-state empty-state--on-dark">文章整理中。</p>';
+    })
+    .catch(function (error) {
+      render.reportError(error);
+      articleGrid.innerHTML = '<p class="empty-state empty-state--on-dark">' + render.errorText + '</p>';
+    });
 })();

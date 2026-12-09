@@ -70,10 +70,19 @@
       '</article>';
   }
 
+  // 資料讀取失敗時，畫面顯示的文字；詳細原因寫在瀏覽器的主控台（按 F12 查看）
+  var ERROR_TEXT = '資料暫時無法載入，請稍後再試。';
+
+  function reportError(error) {
+    console.error('[齊麟宮官網] 資料讀取失敗：', error);
+  }
+
   window.QilinRender = {
     escapeHtml: escapeHtml,
     icons: ICONS,
     newsRow: newsRow,
-    articleCard: articleCard
+    articleCard: articleCard,
+    errorText: ERROR_TEXT,
+    reportError: reportError
   };
 })();

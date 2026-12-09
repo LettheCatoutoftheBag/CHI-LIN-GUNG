@@ -47,15 +47,16 @@
       '<footer class="site-footer">' +
         '<div class="container site-footer__inner">' +
           BRAND +
+          // 廟址、參拜時間、線上問事排在同一列；螢幕太窄或廟址太長時會自動換行
           '<div class="site-footer__info">' +
             '<p class="site-footer__item"><span class="site-footer__label">廟址</span><span data-setting="address"></span></p>' +
             '<p class="site-footer__item"><span class="site-footer__label">參拜時間</span><span data-setting="hours"></span></p>' +
-          '</div>' +
-          '<div class="site-footer__contact">' +
-            '<p>線上問事・法會洽詢，請善用社群私訊</p>' +
-            '<div class="social-list">' +
-              '<a class="social-link" data-link="lineUrl" href="#" aria-label="LINE 官方帳號">' + icons.chatSmall + '</a>' +
-              '<a class="social-link" data-link="otherSocialUrl" href="#" aria-label="其他社群">' + icons.share + '</a>' +
+            '<div class="site-footer__contact">' +
+              '<p>線上問事・法會洽詢，請善用社群私訊</p>' +
+              '<div class="social-list">' +
+                '<a class="social-link" data-link="lineUrl" href="#" aria-label="LINE 官方帳號">' + icons.chatSmall + '</a>' +
+                '<a class="social-link" data-link="otherSocialUrl" href="#" aria-label="其他社群">' + icons.share + '</a>' +
+              '</div>' +
             '</div>' +
           '</div>' +
           '<p class="site-footer__copyright">© ' + new Date().getFullYear() + ' 齊麟宮 版權所有｜歲次丙午年 敬立・祈願十方善信闔家平安</p>' +
