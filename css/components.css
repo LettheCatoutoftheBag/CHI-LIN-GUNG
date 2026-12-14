@@ -381,3 +381,69 @@
   font-size: 20px;
   line-height: 1.7;
 }
+
+/* ---------- Google 地圖外框（首頁與開基緣起共用） ---------- */
+.map-frame {
+  border: 1px solid var(--line-strong);
+  background: #C4BFB9;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border: 0;
+}
+
+/* 還沒填地圖網址時顯示的預留位置 */
+.map-frame__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: inherit;
+  padding: 24px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+/* ---------- 社群連結：圖示加名稱（LINE 官方帳號、Facebook、Instagram） ---------- */
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+}
+
+/* 開基緣起：靠左直排，和上方的廟址、參拜時間對齊 */
+.social-icons--start {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.social-icons__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.social-icons__link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.social-icons__img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}

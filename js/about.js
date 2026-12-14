@@ -10,13 +10,11 @@
 
   var data = window.QilinData;
   var render = window.QilinRender;
-  var config = window.SITE_CONFIG;
 
   var track = document.getElementById('deity-track');
   var tabsEl = document.getElementById('deity-tabs');
   var prevBtn = document.getElementById('deity-prev');
   var nextBtn = document.getElementById('deity-next');
-  var mapEl = document.getElementById('visit-map');
 
   var count = 0;
   var index = 0;
@@ -128,9 +126,4 @@
       render.reportError(error);
       track.innerHTML = '<p class="empty-state empty-state--on-dark">' + render.errorText + '</p>';
     });
-
-  // Google 地圖：config.js 有填嵌入網址才顯示地圖
-  if (config.mapEmbedUrl) {
-    mapEl.innerHTML = '<iframe src="' + render.escapeHtml(config.mapEmbedUrl) + '" title="齊麟宮位置地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
-  }
 })();

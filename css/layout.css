@@ -155,6 +155,22 @@
   border-radius: 50%;
 }
 
+/* 圖示旁邊帶文字的樣式（頁尾的 LINE） */
+.social-link--labeled {
+  width: auto;
+  gap: 8px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+/* 畫面窄時，這句話在逗號後面換行，不要只剩一兩個字落到下一行 */
+.site-footer__contact p span {
+  white-space: nowrap;
+}
+
 .social-link,
 .social-link:hover {
   color: var(--gold-pale);

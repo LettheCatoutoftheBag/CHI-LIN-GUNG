@@ -85,7 +85,7 @@ database/
 
 | 想改的東西 | 檔案 |
 | --- | --- |
-| 廟址、參拜時間、LINE 連結、Google 地圖、捐款帳戶 | `js/config.js` |
+| 廟址、參拜時間、社群連結、Google 地圖、捐款帳戶 | `js/config.js`（見下方「社群連結與地圖」） |
 | 選單項目、頁尾文字 | `js/layout.js` |
 | 顏色、字體大小 | `css/base.css` 最上方的色票與字體設定 |
 | 首頁主視覺的對聯、標語 | `index.html` 的「主視覺」區塊 |
@@ -95,6 +95,29 @@ database/
 | 後台各單元的欄位、提示文字 | `admin/js/news.js`、`articles.js`、`deities.js`、`reports.js`、`donors.js` |
 
 `js/config.js` 裡方括號的內容都是待填欄位，填好後全站一起更新。
+
+### 社群連結與地圖
+
+都在 `js/config.js` 的「連結」那一段：
+
+| 設定 | 用在哪裡 |
+| --- | --- |
+| `lineUrl` | 頁尾的 LINE 按鈕；首頁與開基緣起的「LINE 官方帳號」連結 |
+| `facebookUrl`、`instagramUrl` | 首頁與開基緣起的社群連結。留空（`''`）就不顯示那一個 |
+| `mapUrl` | 「開啟 Google 地圖」按鈕 |
+| `mapEmbedUrl` | 嵌在首頁與開基緣起的地圖。留空則顯示預留位置 |
+
+三個社群連結的圖示檔是 `assets/img/social-line.png`、`social-facebook.png`、`social-instagram.png`。要更換圖示，用同樣的檔名覆蓋即可，建議用正方形、背景透明的 PNG，邊長 96 像素以上。
+
+社群網址請用乾淨的版本，把分享時自動加上的追蹤參數（例如 `?utm_source=qr`）和結尾的 `#` 去掉。
+
+**地圖的嵌入網址**目前用的是座標：`https://www.google.com/maps?q=緯度,經度&z=17&output=embed`。這是 Google 沿用多年的舊式寫法，現在的官方文件沒有記載。如果哪天地圖不顯示了，改用官方的嵌入碼：
+
+1. 用電腦開 Google 地圖，找到齊麟宮的位置。
+2. 按「分享」→「嵌入地圖」→「複製 HTML」。
+3. 複製到的內容裡有一段 `src="https://www.google.com/maps/embed?pb=..."`，把引號裡的網址貼到 `mapEmbedUrl`。
+
+齊麟宮日後在 Google 地圖上建立商家檔案後，建議把 `mapUrl` 和 `mapEmbedUrl` 換成那個地點的連結，地圖上才會顯示宮名。
 
 ## 資料從哪裡來
 

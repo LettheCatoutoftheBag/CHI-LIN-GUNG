@@ -52,11 +52,10 @@
             '<p class="site-footer__item"><span class="site-footer__label">廟址</span><span data-setting="address"></span></p>' +
             '<p class="site-footer__item"><span class="site-footer__label">參拜時間</span><span data-setting="hours"></span></p>' +
             '<div class="site-footer__contact">' +
-              '<p>線上問事・法會洽詢，請善用社群私訊</p>' +
-              '<div class="social-list">' +
-                '<a class="social-link" data-link="lineUrl" href="#" aria-label="LINE 官方帳號">' + icons.chatSmall + '</a>' +
-                '<a class="social-link" data-link="otherSocialUrl" href="#" aria-label="其他社群">' + icons.share + '</a>' +
-              '</div>' +
+              '<p>線上問事・法會洽詢，<span>請善用官方帳號私訊。</span></p>' +
+              '<a class="social-link social-link--labeled" data-link="lineUrl" href="#" target="_blank" rel="noopener" aria-label="LINE 官方帳號">' +
+                icons.chatSmall + '<span>LINE</span>' +
+              '</a>' +
             '</div>' +
           '</div>' +
           '<p class="site-footer__copyright">© ' + new Date().getFullYear() + ' 齊麟宮 版權所有｜歲次丙午年 敬立・祈願十方善信闔家平安</p>' +
@@ -65,8 +64,11 @@
   }
 
   // 把 config.js 的設定填進頁面：
-  //   <span data-setting="address"></span>  → 顯示文字
-  //   <a data-link="lineUrl">               → 設定連結
+  //   <span data-setting="address"></span>      → 顯示文字
+  //   <a data-link="lineUrl">                   → 設定連結
+  //   <a data-link="facebookUrl" data-link-optional>
+  //                                             → 設定連結；config.js 沒填這個網址時，整個連結不顯示
+  //   <div data-map>                            → config.js 有填 mapEmbedUrl 時，放入 Google 地圖
   function applySettings(root) {
     root.querySelectorAll('[data-setting]').forEach(function (el) {
       var key = el.getAttribute('data-setting');
@@ -80,8 +82,18 @@
 
     root.querySelectorAll('[data-link]').forEach(function (el) {
       var url = config[el.getAttribute('data-link')];
-      if (url) {
+      var hasUrl = Boolean(url) && url !== '#';
+      if (hasUrl) {
         el.setAttribute('href', url);
+      } else if (el.hasAttribute('data-link-optional')) {
+        el.hidden = true;
+      }
+    });
+
+    root.querySelectorAll('[data-map]').forEach(function (el) {
+      if (config.mapEmbedUrl) {
+        el.innerHTML = '<iframe src="' + window.QilinRender.escapeHtml(config.mapEmbedUrl) + '"' +
+          ' title="齊麟宮位置地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
       }
     });
   }

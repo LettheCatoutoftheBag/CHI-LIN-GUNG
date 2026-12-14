@@ -10,13 +10,13 @@ window.SITE_CONFIG = {
   hours: "週四、六 13 ~ 19 點",
   booking: "加入 LINE 官方帳號，由圖文選單預約時段",
 
-  // 連結（先以 # 代替，拿到正式網址後替換）
+  // 連結
   lineUrl: "https://line.me/R/ti/p/@134whohf", // LINE 官方帳號的加好友連結
-  FacebookUrl:
-    "https://www.facebook.com/people/%E9%BD%8A%E9%BA%9F%E5%AE%AE-%E5%8C%97%E5%8D%80%E9%97%9C%E8%81%96%E5%B8%9D%E5%90%9B/61597410606998/", // 其他社群（例如 Facebook 粉絲專頁）
-  otherSocialLabel: "[其他社群]",
-  mapUrl: "#", // Google 地圖連結（按鈕用）
-  mapEmbedUrl: "", // Google 地圖嵌入網址（留空則顯示預留位置）
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597410606998", // Facebook（留空就不顯示）
+  instagramUrl: "https://www.instagram.com/chilingung860118", // Instagram（留空就不顯示）
+  mapUrl: "https://maps.app.goo.gl/xqMELmkWWM1GhfXNA", // 「開啟 Google 地圖」按鈕的連結
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=24.149088,120.676543&z=17&output=embed", // 嵌在網頁裡的地圖（留空則顯示預留位置）
 
   // 捐款帳戶
   bank: {

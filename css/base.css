@@ -92,6 +92,11 @@ img {
   max-width: 100%;
 }
 
+/* 加了 hidden 屬性的元素一律不顯示（否則會被各元件的 display 設定蓋過） */
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: var(--red);
 }

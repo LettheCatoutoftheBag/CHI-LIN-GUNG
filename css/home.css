@@ -280,6 +280,34 @@
   justify-content: center;
 }
 
+/* 交通與地圖 */
+.home-visit__map {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.home-visit__subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.home-visit__map .map-frame {
+  height: 420px;
+  min-height: 420px;
+}
+
+@media (max-width: 760px) {
+  .home-visit__map .map-frame {
+    height: 320px;
+    min-height: 320px;
+  }
+}
+
 /* ---------- 隨喜添香（玄墨雲紋） ---------- */
 .home-donate {
   position: relative;
