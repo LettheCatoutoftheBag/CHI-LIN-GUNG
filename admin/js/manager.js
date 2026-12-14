@@ -15,6 +15,7 @@
          return { title: '...', meta: ['...', '...'], thumb: '照片網址（有這個屬性才顯示縮圖）' };
        },
        groupFilter: { column: 'tag', allLabel: '全部類型' },   // 選填：多一個篩選選單
+                                                               // 可加 labels: { 值: '顯示文字' }
        publicLink: function (row) { return '../news.html?id=' + row.id; },   // 選填：「查看」連結
        publishedByDefault: false,      // 新增時發布開關預設開或關
        defaults: function (rows) { return { sort_order: 10 }; },   // 選填：新增時各欄位的預設值
@@ -24,9 +25,12 @@
 
    欄位設定：{ name, label, type, required, hint, nullable, ... }
      type：text 單行文字／textarea 多行文字／date 日期／integer 整數／
-           choice 選單（可新增選項）／month 年月／markup 內文編輯器／
-           image 照片上傳／pdf PDF 上傳
+           choice 選單（可新增選項）／options 固定選項（單選）／month 年月／
+           markup 內文編輯器／image 照片上傳／pdf PDF 上傳
      nullable：留空時存成「沒有值」而不是空字串
+     showWhen：{ field: '另一個欄位的 name', value: '值' }
+               只有那個欄位等於這個值時才顯示。隱藏時不檢查必填，
+               存檔時固定存成 hiddenValue（沒寫就是空字串）
    ========================================================== */
 
 (function () {
@@ -36,6 +40,8 @@
   var ui = admin.ui;
 
   var PAGE_SIZE = 50;        // 列表一次顯示幾筆
+  var BATCH_SIZE = 500;      // 向資料庫讀取時一批幾筆
+  var MAX_BATCHES = 40;      // 安全上限：最多 20,000 筆
   var NEW_OPTION = '__new__';
 
   // 站內的相對路徑（例：assets/img/a.jpg）在後台要往上一層才找得到
@@ -135,6 +141,32 @@
           sync();
         },
         focus: function () { (custom.hidden ? select : custom).focus(); }
+      };
+    },
+
+    // 固定選項（單選），例：金錢／物品
+    options: function (field, holder, id) {
+      holder.innerHTML = '<div class="option-group">' +
+        field.options.map(function (option, index) {
+          return '' +
+            '<label class="option">' +
+              '<input type="radio" name="' + id + '" value="' + ui.escapeHtml(option.value) + '"' +
+                (index === 0 ? ' id="' + id + '"' : '') + '>' +
+              '<span>' + ui.escapeHtml(option.label) + '</span>' +
+            '</label>';
+        }).join('') +
+        '</div>';
+      var radios = Array.prototype.slice.call(holder.querySelectorAll('input'));
+      return {
+        get: function () {
+          var checked = radios.filter(function (radio) { return radio.checked; })[0];
+          return checked ? checked.value : '';
+        },
+        set: function (value) {
+          var match = radios.filter(function (radio) { return radio.value === value; })[0] || radios[0];
+          match.checked = true;
+        },
+        focus: function () { radios[0].focus(); }
       };
     },
 
@@ -324,17 +356,32 @@
     var ignoreHashChange = false;
 
     // ---------- 列表 ----------
+    // 讀取這個單元的全部資料。Supabase 每次請求有筆數上限（預設 1000 筆），
+    // 所以一批 500 筆分批讀，讀到某一批不足 500 筆就代表讀完了
     function loadRows() {
-      var query = client.from(table).select(options.listColumns);
-      options.order.forEach(function (rule) {
-        query = query.order(rule[0], { ascending: rule[1] });
-      });
-      return query.limit(1000).then(function (response) {
-        if (response.error) {
-          throw response.error;
-        }
-        rows = response.data || [];
-      });
+      var loaded = [];
+
+      function nextBatch(index) {
+        var query = client.from(table).select(options.listColumns);
+        options.order.forEach(function (rule) {
+          query = query.order(rule[0], { ascending: rule[1] });
+        });
+        var from = index * BATCH_SIZE;
+        return query.range(from, from + BATCH_SIZE - 1).then(function (response) {
+          if (response.error) {
+            throw response.error;
+          }
+          var batch = response.data || [];
+          loaded = loaded.concat(batch);
+          if (batch.length < BATCH_SIZE || index + 1 >= MAX_BATCHES) {
+            rows = loaded;
+            return;
+          }
+          return nextBatch(index + 1);
+        });
+      }
+
+      return nextBatch(0);
     }
 
     function showListMessage(text) {
@@ -355,9 +402,10 @@
           values.push(value);
         }
       });
+      var labels = options.groupFilter.labels || {};
       groupSelect.innerHTML = '<option value="">' + ui.escapeHtml(options.groupFilter.allLabel) + '</option>' +
         values.map(function (value) {
-          return '<option value="' + ui.escapeHtml(value) + '">' + ui.escapeHtml(value) + '</option>';
+          return '<option value="' + ui.escapeHtml(value) + '">' + ui.escapeHtml(labels[value] || value) + '</option>';
         }).join('');
       groupSelect.value = values.indexOf(current) === -1 ? '' : current;
     }
@@ -603,6 +651,20 @@
         control.set(initial == null ? (field.type === 'date' && field.required ? ui.today() : '') : initial);
       });
 
+      // 有 showWhen 設定的欄位，依另一個欄位目前的值決定要不要顯示
+      function isShown(field) {
+        return !field.showWhen || controls[field.showWhen.field].get() === field.showWhen.value;
+      }
+
+      function refreshVisibility() {
+        options.fields.forEach(function (field) {
+          controls[field.name].wrapper.hidden = !isShown(field);
+        });
+      }
+
+      fieldsHolder.addEventListener('change', refreshVisibility);
+      refreshVisibility();
+
       publishSwitch.checked = record ? wasPublished : Boolean(options.publishedByDefault);
       saveButton.textContent = saveLabel();
       publishSwitch.addEventListener('change', function () {
@@ -648,6 +710,13 @@
         options.fields.forEach(function (field) {
           var value = controls[field.name].get();
           var message = '';
+
+          // 隱藏中的欄位不檢查，存成固定的值
+          if (!isShown(field)) {
+            setError(field, '');
+            values[field.name] = 'hiddenValue' in field ? field.hiddenValue : '';
+            return;
+          }
 
           if (field.required && (value === '' || value == null)) {
             // 中文與英文之間留一個半形空格，例：請先上傳 PDF 檔

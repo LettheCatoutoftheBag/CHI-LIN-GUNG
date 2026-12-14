@@ -73,17 +73,22 @@
       </div>
     </section>
 
-    <!-- 芳名錄：表格內容由 js/donate.js 產生 -->
-    <section class="donate-section donate-section--last">
+    <!-- 芳名錄：一次顯示一個月。月份選單與表格內容由 js/donate.js 產生 -->
+    <section class="donate-section donate-section--last" id="donors">
       <div class="container donate-section__inner">
         <h2 class="section-title section-title--sm">芳名錄</h2>
+        <div class="donor-toolbar" id="donor-toolbar" hidden>
+          <label class="donor-toolbar__label" for="donor-month">月份</label>
+          <select class="donor-toolbar__select" id="donor-month"></select>
+          <span class="donor-toolbar__count" id="donor-count" aria-live="polite"></span>
+        </div>
         <div class="table-wrap">
           <table class="donor-table">
             <thead>
               <tr>
                 <th scope="col">日期</th>
                 <th scope="col">芳名</th>
-                <th scope="col" class="is-number">金額</th>
+                <th scope="col">敬獻</th>
                 <th scope="col">用途</th>
               </tr>
             </thead>

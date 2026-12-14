@@ -77,6 +77,8 @@ database/
   03_sample_content.sql  示範內文（可選）
   04_admin.sql           後台用：人員名單、寫入權限、異動紀錄、上傳權限
   05_add_staff.sql       把帳號加進人員名單（每次使用前先改三個值）
+  06_donor_goods.sql     芳名錄支援捐贈物品（類別與物品內容兩個欄位）
+  07_donor_months.sql    芳名錄依月份瀏覽（提供有資料的月份清單）
 ```
 
 ## 常見修改要動哪裡
@@ -88,6 +90,7 @@ database/
 | 顏色、字體大小 | `css/base.css` 最上方的色票與字體設定 |
 | 首頁主視覺的對聯、標語 | `index.html` 的「主視覺」區塊 |
 | 沿革文字、廟貌照片 | `about.html` 的「沿革」區塊、`index.html` 的「開基緣起」區塊 |
+| 芳名錄的欄名（例：把「敬獻」改成「喜捨」） | `donate.html` 的芳名錄表格 |
 | 消息、文章、神尊、收支明細、芳名錄 | 後台系統（見「後台系統」一節） |
 | 後台各單元的欄位、提示文字 | `admin/js/news.js`、`articles.js`、`deities.js`、`reports.js`、`donors.js` |
 
@@ -130,8 +133,8 @@ database/
 
 ### 第一次設定
 
-1. Supabase 後台 → **SQL Editor**，執行 `database/04_admin.sql`。
-2. **Authentication** 的登入設定裡，關閉 **Allow new users to sign up**。關閉後，外人無法自行註冊。
+1. Supabase 後台 → **SQL Editor**，依序執行 `database/04_admin.sql`、`database/06_donor_goods.sql`、`database/07_donor_months.sql`。
+2. 左側選 **Authentication**，在 Configuration 分組底下點 **Sign In / Providers**，關閉頁面上的 **Allow new users to sign up**。關閉後外人無法自行註冊；你在後台用 Add user 建立帳號不受影響。
 3. **Authentication → Users → Add user → Create new user**：填電子郵件與初始密碼，勾選 **Auto Confirm User**。
 4. 開啟 `database/05_add_staff.sql`，改好電子郵件、顯示名稱、角色三個值，貼到 SQL Editor 執行。最下方會列出目前的名單。
 5. 開啟後台網址登入。請對方登入後到右上角的「變更密碼」換成自己的密碼。
@@ -145,26 +148,60 @@ database/
 | 新增人員 | 重複「第一次設定」的步驟 3 到 5 |
 | 調整名稱或角色 | 改好 `05_add_staff.sql` 的值再執行一次 |
 | 暫時停用 | 執行 `05_add_staff.sql` 最下方「停用」那一段 |
-| 永久移除 | Authentication → Users 刪除該帳號，名單會一起移除 |
+| 不再讓某人使用後台 | 用「暫時停用」那一段即可。停用後就算登入成功，也讀不到草稿、寫不進資料 |
 | 忘記密碼 | 見下方 |
 
-**忘記密碼**：後台沒有「忘記密碼」的寄信功能（Supabase 內建的寄信服務只寄給專案團隊成員）。處理方式是由你重建帳號：
+**不要用刪除帳號的方式移除人員或重設密碼。** 上傳過照片或 PDF 的帳號是那些檔案的擁有者，Supabase 不允許刪除這種帳號，刪除時會出現錯誤。
 
-1. Authentication → Users，刪除該帳號。
-2. 用同一個電子郵件重新 **Create new user**，設一組新密碼，勾選 Auto Confirm User。
-3. 執行 `05_add_staff.sql`，把這個人加回名單。
+**密碼查不到，只能重設。** Supabase 只保存密碼經過雜湊運算後的結果（`auth.users` 的 `encrypted_password` 欄位），原本的密碼任何人都還原不出來，包含專案擁有者。
 
-過去的異動紀錄會保留，因為紀錄存的是當時的顯示名稱。
+**忘記密碼**：後台沒有「忘記密碼」的寄信功能（Supabase 內建的寄信服務只寄給專案團隊成員）。處理方式是由你在 SQL Editor 直接設一組臨時密碼：
+
+1. Supabase 後台 → **SQL Editor**，貼上下面這段，改好兩個值再執行：
+
+   ```sql
+   update auth.users
+   set encrypted_password = crypt('臨時密碼', gen_salt('bf', 10)),   -- ← 改這裡：臨時密碼，至少 10 個字元
+       updated_at = now()
+   where email = 'someone@example.com'                               -- ← 改這裡：這個人登入用的電子郵件
+   returning email, updated_at;
+   ```
+
+   執行後應該列出一列，就是這個帳號。沒有列出任何資料，代表電子郵件打錯了。
+
+2. 請對方用臨時密碼登入後台，馬上到右上角的「變更密碼」換成自己的密碼。
+3. 回到 SQL Editor，把剛才那段查詢刪掉。
+
+第 2、3 步不要省略：臨時密碼會留在 SQL Editor 的查詢紀錄裡，對方換過密碼後它就失效了。這段 SQL 也不要存成專案裡的檔案，這個儲存庫是公開的。
+
+如果執行時出現 `function gen_salt(unknown, integer) does not exist`，把 `crypt(` 和 `gen_salt(` 分別改成 `extensions.crypt(` 和 `extensions.gen_salt(` 再試一次。
 
 ### 使用上的要點
 
 - **草稿與發布**：表單下方的「發布到網站」開關關著時是草稿，訪客看不到。新增消息、文章、神尊時預設是草稿；收支明細與芳名預設是發布。
 - **下架與刪除**：下架後資料還在，可以再發布。刪除無法復原，只有管理員能做。
+- **芳名錄的日期決定它出現在哪個月**：前台依捐贈日期分月顯示，日期填錯，那一筆就會出現在別的月份。
+- **芳名錄的金錢與物品**：每一筆先選類別。選「金錢」填金額；選「物品」填物品內容（例：白米 50 斤），物品不折算金額。同一個人同時捐贈金錢和物品，登記成兩筆。前台的「敬獻」欄，金錢顯示金額，物品顯示物品內容。
 - **照片**：上傳時會自動縮到長邊 1600 像素並壓縮，不必先處理。單檔上限 10 MB，接受 JPEG、PNG、WebP。
 - **PDF**：單檔上限 10 MB。上傳後任何人拿到網址都能開啟，請先確認內容沒有個人資料。
 - **傳錯的檔案**：後台不提供刪除檔案的功能。請到 Supabase 後台的 **Storage → site-media** 刪除，照片在 `images/`，PDF 在 `reports/`。
 - **異動紀錄**：由資料庫的觸發程序自動寫入，記下誰、何時、對哪一筆做了什麼，無法從網站修改或刪除。直接在 Supabase 後台改資料也會留下紀錄，人員欄顯示「Supabase 後台」。
 - **重新執行 `01_tables.sql` 之後**，要接著再執行一次 `04_admin.sql`。01 會把權限收回成只能讀取。
+
+### 資料量
+
+- **前台的芳名錄一次只顯示一個月**，上方的月份選單可以切換。選單只列出有資料的月份。預設顯示當月；當月還沒有登記時，顯示最近一個有資料的月份。所以總筆數再多，頁面長度和速度都不受影響。
+- 網址加上 `?month=2026-11` 可以直接開啟某個月，方便把連結傳給別人。
+- **其他列表**（消息、文章、收支明細，以及後台的各個列表）會把資料全部讀出來，一批 500 筆分批讀取，沒有「只顯示最近幾筆」的限制。安全上限是每張資料表 20,000 筆。
+- **登記的方式**：目前是在後台一筆一筆登記。日後每個月的筆數多了（大約常態超過 200 筆），可以加上「從 Excel 批次匯入」的功能，不必重複打字。
+
+### 常見狀況
+
+| 狀況 | 處理 |
+| --- | --- |
+| 執行新的 SQL 檔之後，網站或後台顯示「資料暫時無法載入」 | 到 SQL Editor 執行 `notify pgrst, 'reload schema';`，通知 Data API 重新讀取資料表的欄位，再重新整理網頁 |
+| 更新程式之後，後台某一頁的表單打不開 | 瀏覽器還留著舊版的程式，按 Ctrl+F5 重新整理 |
+| 後台登入後顯示「沒有後台權限」 | 這個帳號不在人員名單上，或已被停用。用 `05_add_staff.sql` 加回去 |
 
 ### 更新 supabase-js
 
@@ -186,7 +223,7 @@ database/
 | `site_articles` | `category` 分類、`title` 標題 | `summary` 摘要、`content` 內文、`published_at` 發布日 |
 | `site_deities` | `name` 聖號 | `role`（只有主祀神尊填「主祀神尊」）、`photo_url` 照片網址、`intro` 介紹、`birthday` 聖誕千秋、`sort_order` 排序 |
 | `site_finance_reports` | `title` 名稱、`file_url` PDF 網址、`period_date` 所屬月份第一天 | |
-| `site_donors` | `donated_at` 日期、`display_name` 芳名、`amount` 金額 | `purpose` 用途 |
+| `site_donors` | `donated_at` 日期、`display_name` 芳名、`donation_type` 類別（`money` 金錢或 `goods` 物品）；金錢填 `amount` 金額，物品填 `item_text` 物品內容 | `purpose` 用途 |
 
 幾個要點：
 
@@ -246,7 +283,8 @@ Supabase 免費方案的專案，一週內資料庫查詢太少就會被暫停�
 - **排程只認 `main` 分支**，檔案要合併到 `main` 才會生效。
 - **儲存庫超過 60 天沒有任何提交時，GitHub 會自動停用排程並寄信通知。** 內容現在都從後台編輯，不會產生提交，所以這種情況有可能發生。收到通知後，到 Actions 分頁選這個排程，按 **Enable workflow** 即可恢復。
 - **查詢失敗時**排程會顯示紅色叉叉，GitHub 會寄信通知。先確認 Supabase 專案是否被暫停。
-- **專案真的被暫停時**：登入 Supabase 後台，專案頁面會顯示已暫停，按恢復的按鈕，等幾分鐘即可。資料與設定都會保留。
+- **專案真的被暫停時**：登入 Supabase 後台，專案頁面會顯示已暫停，按恢復的按鈕，等幾分鐘即可。資料與設定都會保留。**恢復有期限**，Supabase 的文件寫的是暫停後一年內，請不要放著不處理。暫停前 Supabase 會先寄警告信到註冊信箱。
+- **這個排程用公開網址取得儲存庫的檔案**，所以儲存庫必須維持公開。日後如果要改成不公開，排程要跟著改寫。
 
 ## 分享連結的預覽
 

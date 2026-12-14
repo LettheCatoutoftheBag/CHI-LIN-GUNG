@@ -147,6 +147,51 @@
 }
 
 /* ---------- 芳名錄 ---------- */
+
+/* 月份選單 */
+.donor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+}
+
+/* 還沒讀到月份清單前先不顯示 */
+.donor-toolbar[hidden] {
+  display: none;
+}
+
+.donor-toolbar__label {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.donor-toolbar__select {
+  min-height: 52px;
+  padding: 8px 40px 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background-color: var(--paper-light);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.donor-toolbar__select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.donor-toolbar__count {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
 .table-wrap {
   overflow-x: auto;
 }
@@ -182,11 +227,6 @@
 
 .donor-table tbody tr:nth-child(even) {
   background: var(--paper-light);
-}
-
-.donor-table .is-number {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 /* 手機：縮小字級與間距，讓四欄不必左右捲動就看得到 */

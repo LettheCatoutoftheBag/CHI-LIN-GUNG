@@ -24,6 +24,26 @@
     return String(value).slice(0, 10).replace(/-/g, '.');
   }
 
+  // 2026-12 → 2026 年 12 月
+  function monthLabel(month) {
+    return month.slice(0, 4) + ' 年 ' + Number(month.slice(5, 7)) + ' 月';
+  }
+
+  // 2026-12 → { from: '2026-12-01', to: '2027-01-01' }；格式不對時回傳 null
+  function monthRange(month) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(String(month))) {
+      return null;
+    }
+    var year = Number(month.slice(0, 4));
+    var monthNumber = Number(month.slice(5, 7));
+    var nextYear = monthNumber === 12 ? year + 1 : year;
+    var nextMonth = monthNumber === 12 ? 1 : monthNumber + 1;
+    return {
+      from: month + '-01',
+      to: nextYear + '-' + (nextMonth < 10 ? '0' : '') + nextMonth + '-01'
+    };
+  }
+
   // 12000 → 12,000
   function formatAmount(value) {
     if (value == null || value === '') {
@@ -75,6 +95,29 @@
     });
   }
 
+  // 讀取符合條件的全部資料。
+  // Supabase 的 Data API 每次請求有筆數上限（預設 1000 筆），所以分批讀取：
+  // 一批 500 筆，讀到某一批不足 500 筆就代表讀完了。資料在 500 筆以內時只會發出一次請求。
+  var BATCH_SIZE = 500;
+  var MAX_BATCHES = 40;   // 安全上限：最多 20,000 筆
+
+  function fetchAllRows(table, query) {
+    var all = [];
+
+    function nextBatch(index) {
+      var range = '&limit=' + BATCH_SIZE + '&offset=' + (index * BATCH_SIZE);
+      return fetchRows(table, query + range).then(function (rows) {
+        all = all.concat(rows);
+        if (rows.length < BATCH_SIZE || index + 1 >= MAX_BATCHES) {
+          return all;
+        }
+        return nextBatch(index + 1);
+      });
+    }
+
+    return nextBatch(0);
+  }
+
   // 讀取單獨一列；找不到時回傳 null
   function fetchOne(table, columns, id, map) {
     var safeId = toId(id);
@@ -89,7 +132,7 @@
   var fromDatabase = {
     // 列表不取內文，減少傳輸量
     getNews: function () {
-      return fetchRows('site_news', 'select=id,display_date,lunar_text,tag,title,summary&order=display_date.desc,id.desc&limit=300')
+      return fetchAllRows('site_news', 'select=id,display_date,lunar_text,tag,title,summary&order=display_date.desc,id.desc')
         .then(function (rows) { return rows.map(mapNews); });
     },
 
@@ -98,7 +141,7 @@
     },
 
     getArticles: function () {
-      return fetchRows('site_articles', 'select=id,category,published_at,title,summary&order=published_at.desc,id.desc&limit=300')
+      return fetchAllRows('site_articles', 'select=id,category,published_at,title,summary&order=published_at.desc,id.desc')
         .then(function (rows) { return rows.map(mapArticle); });
     },
 
@@ -107,7 +150,7 @@
     },
 
     getDeities: function () {
-      return fetchRows('site_deities', 'select=id,name,role,photo_url,intro,birthday&order=sort_order.asc,id.asc')
+      return fetchAllRows('site_deities', 'select=id,name,role,photo_url,intro,birthday&order=sort_order.asc,id.asc')
         .then(function (rows) {
           return rows.map(function (row) {
             return {
@@ -123,7 +166,7 @@
     },
 
     getReports: function () {
-      return fetchRows('site_finance_reports', 'select=id,title,file_url&order=period_date.desc,id.desc&limit=100')
+      return fetchAllRows('site_finance_reports', 'select=id,title,file_url&order=period_date.desc,id.desc')
         .then(function (rows) {
           return rows.map(function (row) {
             return { id: row.id, title: row.title, url: row.file_url || '#' };
@@ -131,15 +174,34 @@
         });
     },
 
-    getDonors: function () {
-      return fetchRows('site_donors', 'select=id,donated_at,display_name,amount,purpose&order=donated_at.desc,id.desc&limit=300')
+    // 芳名錄有資料的月份，由新到舊。回傳 [{ value: '2026-12', label: '2026 年 12 月', count: 23 }]
+    getDonorMonths: function () {
+      return fetchAllRows('site_donor_months', 'select=month,entry_count&order=month.desc')
+        .then(function (rows) {
+          return rows.map(function (row) {
+            return { value: row.month, label: monthLabel(row.month), count: row.entry_count };
+          });
+        });
+    },
+
+    // 某一個月的芳名錄。month 的格式是 2026-12
+    getDonors: function (month) {
+      var range = monthRange(month);
+      if (!range) {
+        return Promise.resolve([]);
+      }
+      return fetchAllRows('site_donors', 'select=id,donated_at,display_name,donation_type,amount,item_text,purpose' +
+        '&donated_at=gte.' + range.from + '&donated_at=lt.' + range.to + '&order=donated_at.desc,id.desc')
         .then(function (rows) {
           return rows.map(function (row) {
             return {
               id: row.id,
               date: formatDate(row.donated_at),
               name: row.display_name,
-              amount: formatAmount(row.amount),
+              // 敬獻的內容：物品顯示物品內容，金錢顯示金額
+              gift: row.donation_type === 'goods'
+                ? (row.item_text || '')
+                : formatAmount(row.amount) + ' 元',
               purpose: row.purpose || ''
             };
           });
@@ -191,10 +253,10 @@
   ];
 
   var SAMPLE_DONORS = [
-    { id: 1, date: '[日期]', name: '[芳名]', amount: '[金額]', purpose: '[用途]' },
-    { id: 2, date: '[日期]', name: '[芳名]', amount: '[金額]', purpose: '[用途]' },
-    { id: 3, date: '[日期]', name: '[芳名]', amount: '[金額]', purpose: '[用途]' },
-    { id: 4, date: '[日期]', name: '[芳名]', amount: '[金額]', purpose: '[用途]' }
+    { id: 1, date: '[日期]', name: '[芳名]', gift: '[金額]', purpose: '[用途]' },
+    { id: 2, date: '[日期]', name: '[芳名]', gift: '[金額]', purpose: '[用途]' },
+    { id: 3, date: '[日期]', name: '[芳名]', gift: '[物品內容]', purpose: '[用途]' },
+    { id: 4, date: '[日期]', name: '[芳名]', gift: '[金額]', purpose: '[用途]' }
   ];
 
   function copy(list) {
@@ -216,6 +278,7 @@
     getArticle: function (id) { return findOne(SAMPLE_ARTICLES, id); },
     getDeities: function () { return copy(SAMPLE_DEITIES); },
     getReports: function () { return copy(SAMPLE_REPORTS); },
+    getDonorMonths: function () { return Promise.resolve([{ value: 'sample', label: '[年月]', count: SAMPLE_DONORS.length }]); },
     getDonors: function () { return copy(SAMPLE_DONORS); }
   };
 
