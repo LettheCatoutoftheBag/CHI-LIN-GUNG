@@ -103,19 +103,18 @@
             <div class="btn-row">
               <a class="btn btn--ink" data-link="mapUrl" href="#" target="_blank" rel="noopener">開啟 Google 地圖</a>
             </div>
-            <!-- 社群連結：config.js 沒填網址的那一個不會顯示。圖示檔在 assets/img/social-*.png -->
+            <!-- 社群連結：只放圖示，旁邊不放文字（官方規範不允許在標誌旁加字）。
+                 名稱寫在 alt 與 title，供螢幕報讀軟體與滑鼠提示使用。
+                 config.js 沒填網址的那一個不會顯示。圖示檔在 assets/img/social-*.png -->
             <div class="social-icons social-icons--start">
-              <a class="social-icons__link" data-link="lineUrl" data-link-optional href="#" target="_blank" rel="noopener">
-                <img class="social-icons__img" src="assets/img/social-line.png" alt="" width="48" height="48">
-                <span>LINE 官方帳號</span>
+              <a class="social-icons__link" data-link="lineUrl" data-link-optional href="#" target="_blank" rel="noopener" title="LINE 官方帳號">
+                <img class="social-icons__img" src="assets/img/social-line.png" alt="LINE 官方帳號" width="48" height="48">
               </a>
-              <a class="social-icons__link" data-link="facebookUrl" data-link-optional href="#" target="_blank" rel="noopener">
-                <img class="social-icons__img" src="assets/img/social-facebook.png" alt="" width="48" height="48">
-                <span>Facebook</span>
+              <a class="social-icons__link" data-link="facebookUrl" data-link-optional href="#" target="_blank" rel="noopener" title="Facebook 粉絲專頁">
+                <img class="social-icons__img" src="assets/img/social-facebook.png" alt="Facebook 粉絲專頁" width="48" height="48">
               </a>
-              <a class="social-icons__link" data-link="instagramUrl" data-link-optional href="#" target="_blank" rel="noopener">
-                <img class="social-icons__img" src="assets/img/social-instagram.png" alt="" width="48" height="48">
-                <span>Instagram</span>
+              <a class="social-icons__link" data-link="instagramUrl" data-link-optional href="#" target="_blank" rel="noopener" title="Instagram">
+                <img class="social-icons__img" src="assets/img/social-instagram.png" alt="Instagram" width="48" height="48">
               </a>
             </div>
           </div>

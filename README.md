@@ -102,12 +102,21 @@ database/
 
 | 設定 | 用在哪裡 |
 | --- | --- |
-| `lineUrl` | 頁尾的 LINE 按鈕；首頁與開基緣起的「LINE 官方帳號」連結 |
-| `facebookUrl`、`instagramUrl` | 首頁與開基緣起的社群連結。留空（`''`）就不顯示那一個 |
+| `lineUrl` | 頁尾的 LINE 按鈕；首頁與開基緣起的 LINE 圖示連結 |
+| `facebookUrl`、`instagramUrl` | 首頁與開基緣起的 Facebook、Instagram 圖示連結。留空（`''`）就不顯示那一個 |
 | `mapUrl` | 「開啟 Google 地圖」按鈕 |
 | `mapEmbedUrl` | 嵌在首頁與開基緣起的地圖。留空則顯示預留位置 |
 
-三個社群連結的圖示檔是 `assets/img/social-line.png`、`social-facebook.png`、`social-instagram.png`。要更換圖示，用同樣的檔名覆蓋即可，建議用正方形、背景透明的 PNG，邊長 96 像素以上。
+三個社群連結的圖示檔是 `assets/img/social-line.png`、`social-facebook.png`、`social-instagram.png`，都只等比例縮成 144 × 144 像素，沒有做其他修改。
+
+日後要更換圖示，請注意：
+
+- **只用官方提供的檔案**，不要用圖庫網站或搜尋到的版本。Facebook 與 Instagram 在 Meta 的品牌資源中心（`https://www.meta.com/brand/resources/`）下載，下載前要勾選同意使用規範；LINE 的規範在 `https://creative.line.me`。各家的規範與網址會更動，更換前請再看一次。
+- **不要修改圖示**：不改顏色、不加陰影或外框、不裁切、不變形，只能等比例縮放。
+- **圖示旁邊不放文字**：Facebook 的規範不允許在標誌旁寫「Facebook」或接上其他文字，所以三個連結都只放圖示。名稱寫在 `index.html`、`about.html` 裡每個圖示的 `alt` 與 `title`，供螢幕報讀軟體與滑鼠提示使用。
+- **圖示四周要留白**：Facebook 與 Instagram 的規範都要求至少半個圖示寬。目前圖示顯示為 48 像素，四周間距不小於 24 像素，設定在 `css/components.css` 的 `.social-icons` 那一段。
+- **Instagram 請用官方素材包裡的檔案**：下載頁是 `https://www.meta.com/brand/resources/instagram/instagram-brand/` 的「Logo pack」。Meta 舊版的圖示說明頁曾規定，指向自己帳號時用 glyph（單獨的相機圖示），漸層底的 App 圖示只限特定場合；該頁在 2026 年 12 月已無法開啟，這條規定是否仍然有效無法確認，請以官網當下的說明為準。
+- 用同樣的檔名覆蓋即可，檔案用正方形、背景透明的 PNG，邊長 96 像素以上。
 
 社群網址請用乾淨的版本，把分享時自動加上的追蹤參數（例如 `?utm_source=qr`）和結尾的 `#` 去掉。
 
